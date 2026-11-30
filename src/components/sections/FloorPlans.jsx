@@ -15,6 +15,8 @@ export default function FloorPlans({ data }) {
   const tabsRef = useRef([])
   const plan = data.plans[active]
   const locked = plan.locked !== false && data.lockPlans !== false
+  // 5+ unit types: tabs wrap onto two rows below desktop so long names never overlap
+  const many = data.plans.length > 4
 
   // WAI-ARIA tabs keyboard support
   const onKeyDown = (e) => {
@@ -41,7 +43,11 @@ export default function FloorPlans({ data }) {
             <div
               role="tablist"
               aria-label="Unit types"
-              className="flex w-full rounded-full bg-cream-100 p-1.5 ring-1 ring-gold-100 sm:inline-flex sm:w-auto"
+              className={
+                many
+                  ? 'flex w-full flex-wrap justify-center gap-1 rounded-[26px] bg-cream-100 p-1.5 ring-1 ring-gold-100 xl:inline-flex xl:w-auto xl:flex-nowrap xl:gap-0 xl:rounded-full'
+                  : 'flex w-full rounded-full bg-cream-100 p-1.5 ring-1 ring-gold-100 sm:inline-flex sm:w-auto'
+              }
               onKeyDown={onKeyDown}
             >
               {data.plans.map((p, i) => {
@@ -56,7 +62,7 @@ export default function FloorPlans({ data }) {
                     aria-controls={`panel-${p.id}`}
                     tabIndex={selected ? 0 : -1}
                     onClick={() => setActive(i)}
-                    className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-3 text-[13px] font-semibold sm:gap-2 sm:px-6 sm:text-sm transition-all duration-300 ${
+                    className={`flex ${many ? 'min-w-max' : 'min-w-0'} flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-3 text-[13px] font-semibold sm:gap-2 sm:px-6 sm:text-sm transition-all duration-300 ${
                       selected ? 'bg-navy-900 text-white shadow-soft' : 'text-navy-800/70 hover:text-navy-900'
                     }`}
                   >
