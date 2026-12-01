@@ -752,3 +752,140 @@
     padding-bottom: calc(max(100svh, 560px) * 0.5);
   }
 }
+
+/* ---------- Hero: "video" layout (hero.layout: 'video', e.g. Palm Jebel Ali) ----------
+   Full-bleed aerial photo on every screen size, no dark overlay.
+   One centred column: offer pill → vertical property video (9:16) → Register Your EOI.
+   The video's height fills what's left of the screen after the pill + button (--hero-reserve). */
+.hero-designed--video {
+  --hero-reserve: calc(28svh + 30px); /* space for padding, pill, button and gaps */
+  --hero-video-max-vw: 80vw;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #1b6fc4;
+}
+.hero-designed--video .hero-designed__bg {
+  display: block;
+  inset: 0;
+  height: 100%;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.hero-designed--video .hero-designed__shade,
+.hero-designed--video .hero-designed__mobile-photo {
+  display: none;
+}
+.hero-designed--video .hero-designed__content {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: clamp(16px, 3svh, 32px);
+  padding-top: clamp(20px, 4.5svh, 52px);
+  padding-bottom: clamp(24px, 4.5svh, 52px);
+}
+.hero-designed--video .hero-designed__pill {
+  margin-top: 0;
+  max-width: 100%;
+  font-size: clamp(12px, min(1.25vw, 2.2svh), 24px);
+}
+.hero-designed--video .hero-designed__video {
+  width: clamp(150px, min(calc((100svh - var(--hero-reserve)) * 9 / 16), var(--hero-video-max-vw)), 440px);
+}
+/* Same frame as the desktop aside video: no dark backing/shadow, thin white outline, rounded corners */
+.hero-designed--video .hero-designed__video .property-video {
+  background: transparent;
+  box-shadow: none;
+  outline: 1.5px solid #fff;
+  outline-offset: 0;
+}
+.hero-designed--video .hero-designed__video .property-video video {
+  object-fit: cover; /* fills the 9:16 frame, so no black bars around the picture */
+}
+/* CTA sits in the column under the video instead of floating on the lagoon */
+.hero-designed--video .hero-designed__book {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  border: 2px solid #c9a052;
+}
+.hero-designed--video .hero-designed__book:hover {
+  transform: translateY(-2px);
+}
+
+/* Phones + upright tablets */
+@media (orientation: portrait) and (max-width: 1100px) {
+  .hero-designed--video {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: #1b6fc4;
+  }
+  .hero-designed--video .hero-designed__bg {
+    object-position: var(--hero-pos-portrait, 50% 50%) !important;
+  }
+  .hero-designed--video .hero-designed__content {
+    padding-top: clamp(22px, 4svh, 48px);
+    padding-bottom: clamp(26px, 5svh, 56px);
+  }
+}
+/* Phones: pill stays on one row like the reference; video ~58% of the screen width */
+@media (max-width: 767px) {
+  .hero-designed--video {
+    --hero-reserve: 210px;
+    --hero-video-max-vw: 60vw;
+  }
+  .hero-designed--video .hero-designed__content {
+    gap: 22px;
+  }
+  .hero-designed--video .hero-designed__pill {
+    flex-direction: row;
+    width: auto;
+    border-radius: 9999px;
+    font-size: clamp(9.5px, 2.75vw, 14px);
+  }
+  .hero-designed--video .hero-designed__pill-left,
+  .hero-designed--video .hero-designed__pill-right {
+    padding: 0.75em 0.95em;
+  }
+  .hero-designed--video .hero-designed__book {
+    left: auto;
+    font-size: clamp(15px, 4.6vw, 20px);
+    padding: 0.75em 1.7em;
+  }
+}
+/* Very narrow phones: payment plan and price on two rows */
+@media (max-width: 359px) {
+  .hero-designed--video .hero-designed__pill {
+    flex-direction: column;
+    border-radius: 18px;
+    font-size: 12.5px;
+  }
+}
+/* Tablets */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .hero-designed--video {
+    --hero-reserve: calc(22svh + 90px);
+    --hero-video-max-vw: 52vw;
+  }
+  .hero-designed--video .hero-designed__pill {
+    font-size: clamp(13px, min(1.9vw, 2.3svh), 20px);
+  }
+  .hero-designed--video .hero-designed__book {
+    left: auto;
+    font-size: clamp(17px, min(2.6vw, 2.5svh), 26px);
+  }
+}
+/* Phones sideways: let the hero grow taller than the screen rather than shrink the video to nothing */
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero-designed--video {
+    --hero-reserve: 0px;
+  }
+  .hero-designed--video .hero-designed__video {
+    width: 200px;
+  }
+}

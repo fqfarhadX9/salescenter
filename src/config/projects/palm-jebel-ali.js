@@ -65,21 +65,18 @@ const palmJebelAli = {
 
   hero: {
     mode: 'designed',
-    layout: 'long',
+    // 'video': offer pill on top, the property video centred, Register Your EOI below (all screen sizes)
+    layout: 'video',
+    hideTitle: true, // headline + subtitle hidden visually (kept for SEO / screen readers)
     // titleLine1: 'Private Beachfront Villas on Palm Jebel Ali',
     titleLine1: '5 and 6-Bedroom Beach Villas on Palm Jebel Ali',
     titleLine2: 'The Beach Collection by Nakheel',
-    imageAlt: 'Bluejay beachfront villa on Frond J, Palm Jebel Ali, with its own beach and the Arabian Gulf beyond',
+    imageAlt: 'Aerial view of Palm Jebel Ali beachfront villas, with the Dubai skyline beyond',
     background: {
-      image: img('f99vq78', 1920),
-      srcSet: [
-        [img('f99vq78', 1280), 1280],
-        [img('f99vq78', 1920), 1920],
-      ],
-      position: '50% 55%',
-      shade:
-        'radial-gradient(ellipse 62% 78% at 50% 48%, rgba(3,18,44,0.55) 0%, rgba(3,18,44,0.32) 55%, rgba(3,18,44,0) 100%), ' +
-        'linear-gradient(180deg, rgba(3,22,52,0.66) 0%, rgba(3,22,52,0.42) 55%, rgba(3,22,52,0) 100%)',
+      // Original aerial photo (not the UI mock-up). Full-bleed on every screen size.
+      image: '/images/hero/palm-jebel-ali-hero.jpeg',
+      position: '50% 50%', // desktop / landscape crop focus
+      mobilePosition: '50% 55%', // phones / upright tablets crop focus
     },
     offer: {
       shine: true,

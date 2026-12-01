@@ -12,12 +12,21 @@ export default function HeroDesigned({ hero, aside }) {
   const bg = hero.background || {}
   const desktopSet = bg.srcSet?.map(([u, w]) => `${assetUrl(u)} ${w}w`).join(', ')
   const offer = hero.offer || {}
+  // layout: 'video' — offer pill, centred vertical video, then the CTA, stacked over a full-bleed photo (all screen sizes)
+  const videoLayout = hero.layout === 'video'
+
+  const book = hero.bookCta?.label ? (
+    <a href={hero.bookCta.href || '#enquire'} className="hero-designed__book">
+      <span>{hero.bookCta.label}</span>
+      <ArrowRight aria-hidden="true" className="hero-designed__book-icon" />
+    </a>
+  ) : null
 
   return (
     <section
       id="top"
       className={`hero-designed relative isolate overflow-hidden bg-[#1b6fc4] ${hero.layout === 'long' ? 'hero-designed--long' : ''} ${
-        bg.mobile ? '' : 'hero-designed--cover-portrait' /* no separate phone photo: keep the main image on phones/tablets */
+        videoLayout ? 'hero-designed--video' : bg.mobile ? '' : 'hero-designed--cover-portrait' /* no separate phone photo: keep the main image on phones/tablets */
       }`}
       aria-labelledby="hero-title"
       style={{
@@ -58,11 +67,13 @@ export default function HeroDesigned({ hero, aside }) {
           </div>
         )}
 
-        <h1 id="hero-title" className="hero-designed__title font-serif font-medium text-white">
+        {/* hero.hideTitle: headline stays in the page for SEO / screen readers but takes no space */}
+        <h1 id="hero-title" className={hero.hideTitle ? 'sr-only' : 'hero-designed__title font-serif font-medium text-white'}>
           {withAmpersand(hero.titleLine1)}
+          {hero.hideTitle && hero.titleLine2 ? ` — ${hero.titleLine2}` : ''}
         </h1>
 
-        {hero.titleLine2 && (
+        {hero.titleLine2 && !hero.hideTitle && (
           <p className="hero-designed__subtitle flex w-full items-center justify-center font-serif italic">
             <span aria-hidden="true" className="hero-designed__rule hero-designed__rule--gold" />
             <span className="hero-designed__gold whitespace-nowrap px-[0.45em]">{hero.titleLine2}</span>
@@ -87,18 +98,17 @@ export default function HeroDesigned({ hero, aside }) {
             )}
           </div>
         )}
+
+        {/* Video layout: property video centred under the offer, CTA below it (see .hero-designed--video) */}
+        {videoLayout && aside && <div className="hero-designed__video">{aside}</div>}
+        {videoLayout && book}
       </div>
 
       {/* Booking CTA on the lagoon */}
-      {hero.bookCta?.label && (
-        <a href={hero.bookCta.href || '#enquire'} className="hero-designed__book">
-          <span>{hero.bookCta.label}</span>
-          <ArrowRight aria-hidden="true" className="hero-designed__book-icon" />
-        </a>
-      )}
+      {!videoLayout && book}
 
       {/* Optional extra pinned in the hero (desktop property video — see .hero-designed__aside) */}
-      {aside && <div className="hero-designed__aside">{aside}</div>}
+      {!videoLayout && aside && <div className="hero-designed__aside">{aside}</div>}
 
       {/* Phones + upright tablets: whole villa + couple photo at the bottom, fading into the blue gradient */}
       {bg.mobile && (

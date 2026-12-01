@@ -34,9 +34,10 @@ export default function LandingPage({ config }) {
 
   // Optional vertical property video (config.video). One player, rendered in one place only:
   // pinned inside a designed hero on desktop (1200px+), otherwise in its own section under the hero.
+  // hero.layout 'video' keeps it centred in the hero on every screen size.
   const isDesktop = useMediaQuery('(min-width: 1200px)')
   const video = config.video?.src ? <PropertyVideo video={config.video} /> : null
-  const videoInHero = !!video && isDesktop && config.hero.mode === 'designed'
+  const videoInHero = !!video && config.hero.mode === 'designed' && (isDesktop || config.hero.layout === 'video')
 
   useEffect(() => {
     const onClick = (e) => {
