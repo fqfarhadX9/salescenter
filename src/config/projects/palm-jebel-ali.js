@@ -66,7 +66,8 @@ const palmJebelAli = {
   hero: {
     mode: 'designed',
     layout: 'long',
-    titleLine1: 'Private Beachfront Villas on Palm Jebel Ali',
+    // titleLine1: 'Private Beachfront Villas on Palm Jebel Ali',
+    titleLine1: '5 and 6-Bedroom Beach Villas on Palm Jebel Ali',
     titleLine2: 'The Beach Collection by Nakheel',
     imageAlt: 'Bluejay beachfront villa on Frond J, Palm Jebel Ali, with its own beach and the Arabian Gulf beyond',
     background: {
@@ -99,16 +100,18 @@ const palmJebelAli = {
   },
 
   highlights: {
-    eyebrow: 'The Beach Collection · Frond J',
+    // eyebrow: 'The Beach Collection · Frond J',
+    eyebrow: 'Palm Jebel Ali By Nakheel',
     title: 'Key Highlights',
     image: img('hf0frhe'),
     imageBadge: { value: 'Completion', label: 'Est. March 2030' },
     items: [
-      { icon: 'Waves', title: 'Only 20 Villas, Each With Its Own Beach Frontage' },
+      // { icon: 'Waves', title: 'Only 20 Villas, Each With Its Own Beach Frontage' },
       { icon: 'Home', title: '5 & 6-Bedroom Beach Villas in 5 Architect Designs' },
       { icon: 'Tag', title: 'Starting From AED 26.03M (USD 7.09M)' },
-      { icon: 'CalendarCheck', title: '70/30 Payment Plan, 20% on Booking' },
-      { icon: 'Wallet', title: 'EOI Open: AED 100,000 Deposit Per Villa' },
+      { icon: 'CalendarCheck', title: '70/30 Payment Plan' },
+      // { icon: 'Wallet', title: 'EOI Open: AED 100,000 Deposit Per Villa' },
+      { icon: 'Wallet', title: '20% on Booking' },
       { icon: 'LayoutGrid', title: '7,724 – 8,558 sq ft Built-Up on ~7,400 – 7,700 sq ft Plots' },
       { icon: 'MapPin', title: 'Frond J, Palm Jebel Ali — 5 km Access Road to Sheikh Zayed Road' },
     ],
