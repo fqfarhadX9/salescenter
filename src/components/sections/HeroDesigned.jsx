@@ -16,9 +16,15 @@ export default function HeroDesigned({ hero }) {
   return (
     <section
       id="top"
-      className={`hero-designed relative isolate overflow-hidden bg-[#1b6fc4] ${hero.layout === 'long' ? 'hero-designed--long' : ''}`}
+      className={`hero-designed relative isolate overflow-hidden bg-[#1b6fc4] ${hero.layout === 'long' ? 'hero-designed--long' : ''} ${
+        bg.mobile ? '' : 'hero-designed--cover-portrait' /* no separate phone photo: keep the main image on phones/tablets */
+      }`}
       aria-labelledby="hero-title"
-      style={{ '--hero-sky-top': bg.skyTop, '--hero-sky-bottom': bg.skyBottom }}
+      style={{
+        '--hero-sky-top': bg.skyTop,
+        '--hero-sky-bottom': bg.skyBottom,
+        '--hero-pos-portrait': bg.mobilePosition || bg.position, // optional crop focus for phones/upright tablets
+      }}
     >
       {/* Background photo: portrait crop for phones / upright tablets, wide image elsewhere */}
       <picture>

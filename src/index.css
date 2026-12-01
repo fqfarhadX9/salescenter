@@ -674,3 +674,28 @@
   from { width: 0; }
   to { width: 100%; }
 }
+
+/* Projects WITHOUT a separate phone photo (no hero.background.mobile):
+   phones + upright tablets keep the main hero image, cropped to fill the screen,
+   with a full-height shade so the headline stays readable. */
+@media (orientation: portrait) and (max-width: 1100px) {
+  .hero-designed--cover-portrait .hero-designed__bg {
+    display: block;
+    object-position: var(--hero-pos-portrait, 50% 50%) !important;
+  }
+  .hero-designed--cover-portrait .hero-designed__shade {
+    display: block;
+    height: 100%;
+    background-image: linear-gradient(
+      180deg,
+      rgba(3, 22, 52, 0.7) 0%,
+      rgba(3, 22, 52, 0.5) 40%,
+      rgba(3, 22, 52, 0.28) 68%,
+      rgba(3, 22, 52, 0.6) 100%
+    ) !important;
+  }
+  /* No phone photo to make room for: centre the text, leaving space for the CTA at the bottom */
+  .hero-designed--cover-portrait .hero-designed__content {
+    padding-bottom: 130px;
+  }
+}
