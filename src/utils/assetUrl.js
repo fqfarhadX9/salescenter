@@ -8,7 +8,8 @@
 export default function assetUrl(src) {
   if (!src || typeof src !== 'string') return src
   if (/^(https?:|data:|blob:)/i.test(src)) return src
-  let path = src.trim().replace(/^\.?\/?public\//i, '/')
+  // Also handles relative file paths such as "./../../../public/images/x.png" -> "/images/x.png"
+  let path = src.trim().replace(/^(?:\.{1,2}\/)*\/?public\//i, '/')
   if (!path.startsWith('/')) path = `/${path}`
   return encodeURI(decodeURI(path))
 }

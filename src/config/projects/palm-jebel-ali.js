@@ -328,7 +328,7 @@ const palmJebelAli = {
   developer: {
     eyebrow: 'The Developer',
     name: 'Nakheel',
-    logoSrc: './../../../public/images/palm-jebel-ali-logo.png',
+    logoSrc: '/images/palm-jebel-ali-logo.png',
     intro: 'Nakheel: The Developer Behind Dubai’s Palms',
     body: [
       'Nakheel, part of Dubai Holding, is the master developer that shaped Palm Jumeirah and Dubai Islands — and is now building Palm Jebel Ali, its largest island yet.',
