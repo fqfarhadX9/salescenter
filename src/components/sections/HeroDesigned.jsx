@@ -8,7 +8,7 @@ import assetUrl from '../../utils/assetUrl'
  */
 const PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
 
-export default function HeroDesigned({ hero }) {
+export default function HeroDesigned({ hero, aside }) {
   const bg = hero.background || {}
   const desktopSet = bg.srcSet?.map(([u, w]) => `${assetUrl(u)} ${w}w`).join(', ')
   const offer = hero.offer || {}
@@ -96,6 +96,9 @@ export default function HeroDesigned({ hero }) {
           <ArrowRight aria-hidden="true" className="hero-designed__book-icon" />
         </a>
       )}
+
+      {/* Optional extra pinned in the hero (desktop property video — see .hero-designed__aside) */}
+      {aside && <div className="hero-designed__aside">{aside}</div>}
 
       {/* Phones + upright tablets: whole villa + couple photo at the bottom, fading into the blue gradient */}
       {bg.mobile && (

@@ -1,0 +1,74 @@
+import { useRef, useState } from 'react'
+import { Play } from 'lucide-react'
+import assetUrl from '../../utils/assetUrl'
+
+/**
+ * Vertical (9:16) property video with a thumbnail + play button.
+ * Nothing is downloaded until the visitor presses play (preload="none");
+ * after that the browser's own controls are shown. Never autoplays.
+ *
+ * video: { src, poster, title, playLabel }
+ */
+export default function PropertyVideo({ video, className = '' }) {
+  const ref = useRef(null)
+  const [started, setStarted] = useState(false)
+  const [failed, setFailed] = useState(false)
+
+  const play = () => {
+    setStarted(true)
+    ref.current?.play()?.catch(() => {})
+  }
+
+  return (
+    <div
+      className={`property-video relative aspect-[9/16] overflow-hidden rounded-[14px] bg-navy-950 shadow-[0_24px_50px_-18px_rgba(3,18,44,0.65)] ring-1 ring-white/40 ${className}`}
+    >
+      <video
+        ref={ref}
+        src={assetUrl(video.src)}
+        preload="none"
+        playsInline
+        controls={started && !failed}
+        controlsList="nodownload"
+        onError={() => setFailed(true)}
+        className="absolute inset-0 h-full w-full object-contain"
+        aria-label={video.title || 'Property video tour'}
+      />
+
+      {!started && (
+        <>
+          {video.poster && (
+            <img
+              src={assetUrl(video.poster)}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover"
+              style={video.posterPosition ? { objectPosition: video.posterPosition } : undefined}
+            />
+          )}
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-navy-950/10 to-navy-950/20" />
+          <button
+            type="button"
+            onClick={play}
+            className="group absolute inset-0 flex flex-col items-center justify-center gap-3 text-white focus-visible:outline-none"
+            aria-label={`Play ${video.title || 'property video tour'}`}
+          >
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-navy-900 shadow-[0_10px_30px_-8px_rgba(0,0,0,0.55)] ring-4 ring-white/25 transition-transform duration-300 group-hover:scale-110 group-focus-visible:ring-gold-300">
+              <Play aria-hidden="true" className="ml-0.5 h-6 w-6 fill-current" />
+            </span>
+            {video.playLabel && (
+              <span className="absolute inset-x-3 bottom-4 text-center text-[13px] font-semibold uppercase tracking-[0.16em] [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">
+                {video.playLabel}
+              </span>
+            )}
+          </button>
+        </>
+      )}
+
+      {failed && (
+        <p className="absolute inset-0 flex items-center justify-center p-4 text-center text-sm text-white/80">Video unavailable</p>
+      )}
+    </div>
+  )
+}

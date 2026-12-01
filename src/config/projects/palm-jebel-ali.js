@@ -99,6 +99,23 @@ const palmJebelAli = {
     successMessage: 'Your request has been received. A consultant will call you shortly.',
   },
 
+  // Vertical property video (9:16). Desktop 1200px+: pinned on the right of the hero.
+  // Tablet / phone: own section between the Hero and Key Highlights.
+  // Remove this block to hide the video. Position on desktop: see .hero-designed__aside in index.css.
+  video: {
+    src: '/videos/palm-jebel-ali-property-tour.mp4',
+    // Thumbnail shown before playback (no video data is downloaded until play is pressed).
+    // Swap for a frame from the video, e.g. /videos/palm-jebel-ali-property-tour-poster.jpg
+    poster: img('f99vq78', 1280),
+    posterPosition: '50% 50%',
+    title: 'Palm Jebel Ali property tour',
+    playLabel: 'Watch the Tour',
+    // Tablet / phone section text
+    eyebrow: 'Property Tour',
+    heading: 'Explore Palm Jebel Ali',
+    subheading: 'Discover the villas, interiors and beachfront lifestyle.',
+  },
+
   highlights: {
     // eyebrow: 'The Beach Collection · Frond J',
     eyebrow: 'Palm Jebel Ali By Nakheel',
