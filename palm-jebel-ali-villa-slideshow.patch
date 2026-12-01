@@ -1,0 +1,434 @@
+diff --git a/src/components/sections/Destinations.jsx b/src/components/sections/Destinations.jsx
+index b11bd32..5f20d8f 100644
+--- a/src/components/sections/Destinations.jsx
++++ b/src/components/sections/Destinations.jsx
+@@ -1,6 +1,8 @@
++import { useRef, useState } from 'react'
+ import assetUrl from '../../utils/assetUrl'
+ import Icon from '../ui/Icon'
+ import Reveal from '../ui/Reveal'
++import VillaSlideshow from './VillaSlideshow'
+ 
+ /**
+  * "Eight destinations" section: beach background with a blue tint, the island
+@@ -9,7 +11,22 @@ import Reveal from '../ui/Reveal'
+  * Sizes scale with the viewport so the whole section fits one desktop screen.
+  */
+ export default function Destinations({ data }) {
++  // Optional slideshow in place of the static image (data.slides); items with `slide: n` select it
++  const [activeSlide, setActiveSlide] = useState(0)
++  const slideshowRef = useRef(null)
+   if (!data) return null
++  const slides = data.slides?.length ? data.slides : null
++
++  const selectSlide = (n) => {
++    setActiveSlide(n)
++    // Stacked layout (mobile/tablet): bring the image into view if most of it is off-screen
++    const box = slideshowRef.current?.getBoundingClientRect()
++    const visible = box ? Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0) : 0
++    if (box && visible < box.height * 0.6) {
++      const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
++      slideshowRef.current.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
++    }
++  }
+   const centered = data.layout === 'centered' // heading centred on top, map + content side by side below
+   const tint = data.tint || {} // optional colour overrides (default = blue island tint)
+ 
+@@ -65,8 +82,17 @@ export default function Destinations({ data }) {
+             : 'container-site grid items-center gap-10 py-16 sm:py-20 lg:min-h-[min(100svh,860px)] lg:grid-cols-[0.85fr_1.15fr] lg:gap-12 lg:py-[clamp(40px,6vh,80px)]'
+         }
+       >
++        {/* Villa slideshow (replaces the static image when configured) */}
++        {slides && (
++          <Reveal className="flex justify-center">
++            <div ref={slideshowRef} className="w-full max-w-[720px] lg:max-w-none">
++              <VillaSlideshow slides={slides} active={activeSlide} onSelect={setActiveSlide} framed={data.mapFramed !== false} />
++            </div>
++          </Reveal>
++        )}
++
+         {/* Island map */}
+-        {data.map && (
++        {!slides && data.map && (
+           <Reveal className={centered ? 'flex justify-center' : 'hidden justify-center lg:flex'}>
+             <img
+               src={assetUrl(data.map)}
+@@ -90,15 +116,43 @@ export default function Destinations({ data }) {
+                 centered ? '' : 'mt-8 lg:mt-[clamp(20px,3.6vh,44px)]'
+               }`}
+             >
+-              {data.items.map((d, i) => (
++              {data.items.map((d, i) => {
++                const selectable = slides && Number.isInteger(d.slide) && slides[d.slide]
++                const isActive = selectable && d.slide === activeSlide
++                const Inner = selectable ? 'button' : 'div'
++                return (
+                 <li
+                   key={d.name + (d.sub || '')}
+                   className={`flex flex-col items-center px-2 text-center ${centered ? 'justify-start' : 'justify-end'} ${
+                     i % 4 !== 0 ? 'sm:border-l sm:border-white/50' : ''
+                   } ${i % 2 !== 0 ? 'max-sm:border-l max-sm:border-white/50' : ''}`}
+                 >
++                  <Inner
++                    {...(selectable
++                      ? {
++                          type: 'button',
++                          onClick: () => selectSlide(d.slide),
++                          'aria-pressed': isActive,
++                          'aria-label': `Show Villa ${d.name} — ${d.sub}`,
++                        }
++                      : {})}
++                    /* Non-villa items: `contents` keeps the original layout exactly as before */
++                    className={
++                      selectable
++                        ? `group/villa flex w-full cursor-pointer flex-col items-center rounded-md text-center transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 ${
++                            centered ? 'justify-start' : 'justify-end'
++                          } ${isActive ? 'text-gold-200' : 'hover:text-gold-100'}`
++                        : 'contents'
++                    }
++                  >
+                   {d.iconName ? (
+-                    <Icon name={d.iconName} strokeWidth={1.3} className="h-11 w-11 text-gold-200 sm:h-12 sm:w-12 lg:h-[clamp(36px,5.2vh,52px)] lg:w-[clamp(36px,5.2vh,52px)]" />
++                    <Icon
++                      name={d.iconName}
++                      strokeWidth={1.3}
++                      className={`h-11 w-11 text-gold-200 transition-transform duration-300 sm:h-12 sm:w-12 lg:h-[clamp(36px,5.2vh,52px)] lg:w-[clamp(36px,5.2vh,52px)] ${
++                        selectable ? (isActive ? 'scale-110' : 'group-hover/villa:scale-105') : ''
++                      }`}
++                    />
+                   ) : (
+                     <img
+                       src={assetUrl(d.icon)}
+@@ -116,12 +170,14 @@ export default function Destinations({ data }) {
+                     {d.name}
+                   </span>
+                   {d.sub && (
+-                    <span className={`mt-0.5 text-[12px] text-white/75 sm:text-[13px] ${centered ? 'leading-snug [text-wrap:balance] lg:text-[clamp(11.5px,0.8vw,14px)]' : 'lg:text-[clamp(12px,0.85vw,15px)]'}`}>
++                    <span className={`mt-0.5 text-[12px] sm:text-[13px] ${isActive ? 'text-gold-100/90' : 'text-white/75'} ${centered ? 'leading-snug [text-wrap:balance] lg:text-[clamp(11.5px,0.8vw,14px)]' : 'lg:text-[clamp(12px,0.85vw,15px)]'}`}>
+                       {d.sub}
+                     </span>
+                   )}
++                  </Inner>
+                 </li>
+-              ))}
++                )
++              })}
+             </ul>
+           </Reveal>
+ 
+diff --git a/src/components/sections/VillaSlideshow.jsx b/src/components/sections/VillaSlideshow.jsx
+new file mode 100644
+index 0000000..4607cb1
+--- /dev/null
++++ b/src/components/sections/VillaSlideshow.jsx
+@@ -0,0 +1,217 @@
++import { memo, useEffect, useRef, useState } from 'react'
++import { ChevronLeft, ChevronRight } from 'lucide-react'
++import assetUrl from '../../utils/assetUrl'
++
++const INTERVAL = 5000 // ms per slide
++const FADE = 600 // ms cross-fade
++
++const pad = (n) => String(n).padStart(2, '0')
++
++/** True while the visitor has "reduce motion" turned on (live-updates). */
++function useReducedMotion() {
++  const [reduced, setReduced] = useState(
++    () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
++  )
++  useEffect(() => {
++    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)')
++    if (!mq) return
++    const onChange = () => setReduced(mq.matches)
++    mq.addEventListener('change', onChange)
++    return () => mq.removeEventListener('change', onChange)
++  }, [])
++  return reduced
++}
++
++/**
++ * Auto-playing villa slideshow (fade, 5 s, loops). Controlled: the parent owns
++ * `active` so other UI (e.g. the villa names beside it) can select a slide.
++ *
++ * - Prev/next arrows, progress dots, swipe on touch, ← → keys when focused
++ * - Any manual change restarts the 5 s timer
++ * - Pauses on hover, keyboard focus, when scrolled off-screen or the tab is hidden
++ * - No autoplay or fade for visitors with "reduce motion" on
++ * - Loads only the current, next and already-seen images
++ *
++ * slides: [{ name, bedrooms, architect, image, srcSet?: [[url, width]], alt }]
++ */
++function VillaSlideshow({ slides, active, onSelect, framed = true }) {
++  const count = slides.length
++  const reduced = useReducedMotion()
++  const rootRef = useRef(null)
++  const touchX = useRef(null)
++  const remaining = useRef(INTERVAL)
++
++  const [hovered, setHovered] = useState(false)
++  const [focused, setFocused] = useState(false)
++  const [onScreen, setOnScreen] = useState(true)
++  const [tabVisible, setTabVisible] = useState(true)
++  const [seen, setSeen] = useState(() => new Set([0]))
++
++  const next = (active + 1) % count
++  const autoplay = !reduced && count > 1
++  const paused = hovered || focused || !onScreen || !tabVisible
++
++  const go = (i) => onSelect(((i % count) + count) % count)
++
++  // Remember which slides have been shown so their images stay mounted (no re-download / flash)
++  if (!seen.has(active)) setSeen(new Set(seen).add(active))
++
++  // Pause when the slideshow leaves the viewport
++  useEffect(() => {
++    const node = rootRef.current
++    if (!node || typeof IntersectionObserver === 'undefined') return
++    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { threshold: 0.25 })
++    io.observe(node)
++    return () => io.disconnect()
++  }, [])
++
++  // Pause while the browser tab is hidden
++  useEffect(() => {
++    const onVis = () => setTabVisible(document.visibilityState === 'visible')
++    document.addEventListener('visibilitychange', onVis)
++    return () => document.removeEventListener('visibilitychange', onVis)
++  }, [])
++
++  // Each new slide (auto or manual) gets a fresh 5 s
++  useEffect(() => {
++    remaining.current = INTERVAL
++  }, [active])
++
++  // Timer: resumes with the time left after a pause, so it stays in step with the progress bar
++  useEffect(() => {
++    if (!autoplay || paused) return
++    const start = performance.now()
++    const t = setTimeout(() => onSelect((a) => (a + 1) % count), remaining.current)
++    return () => {
++      clearTimeout(t)
++      remaining.current = Math.max(0, remaining.current - (performance.now() - start))
++    }
++  }, [active, autoplay, paused, count, onSelect])
++
++  const slide = slides[active]
++  const arrowBtn =
++    'grid h-10 w-10 place-items-center rounded-full bg-navy-950/35 text-white ring-1 ring-white/30 backdrop-blur-sm transition-colors duration-300 hover:bg-gold-500 hover:ring-gold-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 sm:h-11 sm:w-11'
++
++  return (
++    <div
++      ref={rootRef}
++      role="region"
++      aria-roledescription="carousel"
++      aria-label="Villa designs"
++      tabIndex={0}
++      className={`group relative w-full overflow-hidden bg-navy-800 outline-none focus-visible:ring-2 focus-visible:ring-gold-300 ${
++        framed ? 'rounded-card shadow-lift ring-1 ring-white/25' : ''
++      } aspect-[4/3] sm:aspect-[16/10] lg:aspect-[5/4]`}
++      onMouseEnter={() => setHovered(true)}
++      onMouseLeave={() => setHovered(false)}
++      onFocus={(e) => e.target.matches(':focus-visible') && setFocused(true)} // keyboard focus only, not mouse clicks
++      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocused(false)}
++      onKeyDown={(e) => {
++        if (e.key === 'ArrowRight') go(active + 1)
++        if (e.key === 'ArrowLeft') go(active - 1)
++      }}
++      onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
++      onTouchEnd={(e) => {
++        if (touchX.current === null) return
++        const dx = e.changedTouches[0].clientX - touchX.current
++        if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1))
++        touchX.current = null
++      }}
++    >
++      {/* Images: stacked and cross-faded */}
++      {slides.map((s, i) => {
++        if (!(seen.has(i) || i === active || i === next)) return null
++        const isActive = i === active
++        return (
++          <img
++            key={s.name}
++            src={assetUrl(s.image)}
++            srcSet={s.srcSet ? s.srcSet.map(([u, w]) => `${assetUrl(u)} ${w}w`).join(', ') : undefined}
++            sizes="(min-width: 1024px) 42vw, 100vw"
++            alt={isActive ? s.alt : ''}
++            aria-hidden={!isActive}
++            loading={i === 0 ? 'lazy' : 'eager'} // next slide is preloaded while the current one shows
++            decoding="async"
++            draggable={false}
++            className="absolute inset-0 h-full w-full select-none object-cover ease-out"
++            style={{
++              opacity: isActive ? 1 : 0,
++              transitionProperty: 'opacity',
++              transitionDuration: reduced ? '0ms' : `${FADE}ms`,
++            }}
++          />
++        )
++      })}
++
++      {/* Legibility shade */}
++      <div
++        aria-hidden="true"
++        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(7,15,31,0.45)_0%,rgba(7,15,31,0)_26%,rgba(7,15,31,0)_50%,rgba(7,15,31,0.82)_100%)]"
++      />
++
++      {/* Counter */}
++      <div className="pointer-events-none absolute left-5 top-5 font-display text-[13px] tracking-[0.18em] text-white sm:left-6 sm:top-6">
++        <span className="font-semibold text-gold-200">{pad(active + 1)}</span>
++        <span className="text-white/60"> / {pad(count)}</span>
++      </div>
++
++      {/* Arrows */}
++      {count > 1 && (
++        <div className="absolute right-4 top-4 flex gap-2 sm:right-5 sm:top-5">
++          <button type="button" className={arrowBtn} onClick={() => go(active - 1)} aria-label="Previous villa">
++            <ChevronLeft className="h-5 w-5" strokeWidth={1.6} />
++          </button>
++          <button type="button" className={arrowBtn} onClick={() => go(active + 1)} aria-label="Next villa">
++            <ChevronRight className="h-5 w-5" strokeWidth={1.6} />
++          </button>
++        </div>
++      )}
++
++      {/* Villa details + progress dots */}
++      <div className="absolute inset-x-0 bottom-0 p-5 text-left text-white sm:p-6 lg:p-7">
++        <div aria-live={autoplay && !paused ? 'off' : 'polite'} aria-atomic="true">
++          <p key={`n${active}`} className={`${reduced ? '' : 'animate-fade-in'} font-display text-[22px] font-semibold uppercase leading-tight tracking-[0.04em] sm:text-[26px] lg:text-[clamp(22px,1.8vw,30px)]`}>
++            Villa {slide.name}
++          </p>
++          <p key={`d${active}`} className={`${reduced ? '' : 'animate-fade-in'} mt-1.5 text-[13px] uppercase tracking-[0.14em] text-white/85 sm:text-sm`}>
++            {slide.bedrooms} <span className="mx-1.5 text-gold-300">·</span> {slide.architect}
++          </p>
++        </div>
++
++        {count > 1 && (
++          <div className="mt-4 flex items-center gap-2 sm:mt-5">
++            {slides.map((s, i) => {
++              const isActive = i === active
++              return (
++                <button
++                  key={s.name}
++                  type="button"
++                  onClick={() => go(i)}
++                  aria-label={`Show Villa ${s.name}`}
++                  aria-current={isActive ? 'true' : undefined}
++                  className="group/dot relative -my-3 py-3 focus-visible:outline-none"
++                >
++                  <span
++                    className={`relative block h-[3px] overflow-hidden rounded-full transition-all duration-500 group-focus-visible/dot:ring-2 group-focus-visible/dot:ring-gold-300 ${
++                      isActive ? 'w-10 bg-white/30 sm:w-12' : 'w-5 bg-white/45 group-hover/dot:bg-white/80 sm:w-6'
++                    }`}
++                  >
++                    {isActive && (
++                      <span
++                        key={active}
++                        className={`absolute inset-y-0 left-0 rounded-full bg-gold-300 ${autoplay ? 'villa-progress' : 'w-full'}`}
++                        style={autoplay ? { animationDuration: `${INTERVAL}ms`, animationPlayState: paused ? 'paused' : 'running' } : undefined}
++                      />
++                    )}
++                  </span>
++                </button>
++              )
++            })}
++          </div>
++        )}
++      </div>
++    </div>
++  )
++}
++
++export default memo(VillaSlideshow)
+diff --git a/src/config/projects/palm-jebel-ali.js b/src/config/projects/palm-jebel-ali.js
+index 586195f..a7c90bd 100644
+--- a/src/config/projects/palm-jebel-ali.js
++++ b/src/config/projects/palm-jebel-ali.js
+@@ -142,17 +142,63 @@ const palmJebelAli = {
+     map: img('ij20fox'),
+     mapAlt: 'Wave Crest beachfront villa on Frond J, Palm Jebel Ali',
+     mapFramed: true,
++    // Left-side slideshow (replaces `map` above). One image per villa — the same images
++    // used and labelled for that villa elsewhere on this page. `slide` on an item below
++    // makes that villa name clickable.
++    slides: [
++      {
++        name: 'Bluejay',
++        bedrooms: '6 Bedrooms',
++        architect: 'SAOTA',
++        image: img('f99vq78', 1280),
++        srcSet: [[img('f99vq78', 640), 640], [img('f99vq78', 1280), 1280]],
++        alt: 'Villa Bluejay by SAOTA — beachfront villa on Frond J, Palm Jebel Ali',
++      },
++      {
++        name: 'Ocean Whisper',
++        bedrooms: '6 Bedrooms',
++        architect: 'SAOTA',
++        // No exterior image of Ocean Whisper yet — this is its living room. Swap for an exterior when available.
++        image: img('2cwjecr', 1280),
++        srcSet: [[img('2cwjecr', 640), 640], [img('2cwjecr', 1280), 1280]],
++        alt: 'Villa Ocean Whisper by SAOTA — living room with glass walls to the sea',
++      },
++      {
++        name: 'Cyan Sky',
++        bedrooms: '6 Bedrooms',
++        architect: 'NAGA Architects',
++        image: img('xm0xvu8', 1280),
++        srcSet: [[img('xm0xvu8', 640), 640], [img('xm0xvu8', 1280), 1280]],
++        alt: 'Villa Cyan Sky by NAGA Architects — beachfront villa with its cubic form',
++      },
++      {
++        name: 'Wave Crest',
++        bedrooms: '5 Bedrooms',
++        architect: 'LW Design',
++        image: img('ij20fox', 1280),
++        srcSet: [[img('ij20fox', 640), 640], [img('ij20fox', 1280), 1280]],
++        alt: 'Villa Wave Crest by LW Design — beachfront villa on Frond J, Palm Jebel Ali',
++      },
++      {
++        name: 'Baia Luna',
++        bedrooms: '5 Bedrooms',
++        architect: 'WATG',
++        image: img('6ex5be1', 1280),
++        srcSet: [[img('6ex5be1', 640), 640], [img('6ex5be1', 1280), 1280]],
++        alt: 'Villa Baia Luna by WATG — beachfront villa exterior',
++      },
++    ],
+     tint: {
+       base: '#12304d',
+       multiply: 'rgba(15, 39, 64, 0.62)',
+       gradient: 'linear-gradient(180deg, rgba(15,39,64,0) 0%, rgba(15,39,64,0.35) 55%, rgba(12,30,50,0.92) 100%)',
+     },
+     items: [
+-      { name: 'Bluejay', sub: '6 BR · SAOTA', iconName: 'House' },
+-      { name: 'Ocean Whisper', sub: '6 BR · SAOTA', iconName: 'Waves' },
+-      { name: 'Cyan Sky', sub: '6 BR · NAGA Architects', iconName: 'Building' },
+-      { name: 'Wave Crest', sub: '5 BR · LW Design', iconName: 'Palmtree' },
+-      { name: 'Baia Luna', sub: '5 BR · WATG', iconName: 'Gem' },
++      { name: 'Bluejay', sub: '6 BR · SAOTA', iconName: 'House', slide: 0 },
++      { name: 'Ocean Whisper', sub: '6 BR · SAOTA', iconName: 'Waves', slide: 1 },
++      { name: 'Cyan Sky', sub: '6 BR · NAGA Architects', iconName: 'Building', slide: 2 },
++      { name: 'Wave Crest', sub: '5 BR · LW Design', iconName: 'Palmtree', slide: 3 },
++      { name: 'Baia Luna', sub: '5 BR · WATG', iconName: 'Gem', slide: 4 },
+       { name: '20 Villas', sub: 'Only, on Frond J', iconName: 'Award' },
+       { name: 'Private Beach', sub: 'For Every Villa', iconName: 'Sun' },
+       { name: 'Lift & Roof Terrace', sub: 'In Every Home', iconName: 'Sparkles' },
+diff --git a/src/index.css b/src/index.css
+index fdf91f3..bfa8b82 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -662,3 +662,15 @@
+     left: 50%;
+   }
+ }
++
++/* Villa slideshow (Destinations section): progress bar on the active dot */
++.villa-progress {
++  width: 0;
++  animation-name: villa-progress;
++  animation-timing-function: linear;
++  animation-fill-mode: forwards;
++}
++@keyframes villa-progress {
++  from { width: 0; }
++  to { width: 100%; }
++}
