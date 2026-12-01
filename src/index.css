@@ -191,6 +191,21 @@
 .hero-designed__mobile-photo {
   display: none;
 }
+/* Desktop property video (only rendered at 1200px+), over the garden on the right of the villa.
+   Centred on a point (left/top) so it stays in the same spot of the photo at any screen size;
+   move it with --video-x / --video-y. Height is capped at 55% of the screen so it never
+   reaches the headline. */
+.hero-designed__aside {
+  --video-x: 87.7%; /* horizontal centre of the video (from the left of the hero) */
+  --video-y: 56.5%; /* vertical centre of the video (from the top of the hero) */
+  position: absolute;
+  z-index: 2;
+  left: var(--video-x);
+  top: var(--video-y);
+  transform: translate(-50%, -50%);
+  width: min(clamp(220px, 14vw, 260px), calc(55vh * 9 / 16));
+  width: min(clamp(220px, 14vw, 260px), calc(55svh * 9 / 16));
+}
 /* "Book with just 10%" button, sitting on the lagoon */
 .hero-designed__book {
   position: absolute;

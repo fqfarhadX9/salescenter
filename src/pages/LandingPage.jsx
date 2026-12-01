@@ -13,6 +13,9 @@ import WhyDubai from '../components/sections/WhyDubai'
 import Developer from '../components/sections/Developer'
 import FinalCta from '../components/sections/FinalCta'
 import EnquiryPopup from '../components/forms/EnquiryPopup'
+import VideoSection from '../components/sections/VideoSection'
+import PropertyVideo from '../components/ui/PropertyVideo'
+import useMediaQuery from '../hooks/useMediaQuery'
 
 /** Project landing page. Content comes from a project config in src/config/projects/. */
 export default function LandingPage({ config }) {
@@ -28,6 +31,12 @@ export default function LandingPage({ config }) {
     return () => document.documentElement.classList.remove('animate-ctas')
   }, [config.animatedButtons])
   const closePopup = useCallback(() => setPopup(null), [])
+
+  // Optional vertical property video (config.video). One player, rendered in one place only:
+  // pinned inside a designed hero on desktop (1200px+), otherwise in its own section under the hero.
+  const isDesktop = useMediaQuery('(min-width: 1200px)')
+  const video = config.video?.src ? <PropertyVideo video={config.video} /> : null
+  const videoInHero = !!video && isDesktop && config.hero.mode === 'designed'
 
   useEffect(() => {
     const onClick = (e) => {
@@ -48,7 +57,14 @@ export default function LandingPage({ config }) {
       </a>
       {config.showNavbar !== false && <Navbar brand={config.brand} nav={config.nav} contact={config.contact} />}
       <main id="main">
-        <Hero hero={config.hero} form={config.form} project={config.slug} hideNavSpace={config.showNavbar === false} />
+        <Hero
+          hero={config.hero}
+          form={config.form}
+          project={config.slug}
+          hideNavSpace={config.showNavbar === false}
+          aside={videoInHero ? video : null}
+        />
+        {video && !videoInHero && <VideoSection data={config.video}>{video}</VideoSection>}
         <Highlights data={config.highlights} />
         <Amenities data={config.amenities} />
         <Destinations data={config.destinations} />
