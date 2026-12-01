@@ -1,0 +1,55 @@
+diff --git a/src/components/sections/HeroDesigned.jsx b/src/components/sections/HeroDesigned.jsx
+index 5daaaa5..fd108e5 100644
+--- a/src/components/sections/HeroDesigned.jsx
++++ b/src/components/sections/HeroDesigned.jsx
+@@ -16,9 +16,15 @@ export default function HeroDesigned({ hero }) {
+   return (
+     <section
+       id="top"
+-      className={`hero-designed relative isolate overflow-hidden bg-[#1b6fc4] ${hero.layout === 'long' ? 'hero-designed--long' : ''}`}
++      className={`hero-designed relative isolate overflow-hidden bg-[#1b6fc4] ${hero.layout === 'long' ? 'hero-designed--long' : ''} ${
++        bg.mobile ? '' : 'hero-designed--cover-portrait' /* no separate phone photo: keep the main image on phones/tablets */
++      }`}
+       aria-labelledby="hero-title"
+-      style={{ '--hero-sky-top': bg.skyTop, '--hero-sky-bottom': bg.skyBottom }}
++      style={{
++        '--hero-sky-top': bg.skyTop,
++        '--hero-sky-bottom': bg.skyBottom,
++        '--hero-pos-portrait': bg.mobilePosition || bg.position, // optional crop focus for phones/upright tablets
++      }}
+     >
+       {/* Background photo: portrait crop for phones / upright tablets, wide image elsewhere */}
+       <picture>
+diff --git a/src/index.css b/src/index.css
+index bfa8b82..0537cf4 100644
+--- a/src/index.css
++++ b/src/index.css
+@@ -674,3 +674,28 @@
+   from { width: 0; }
+   to { width: 100%; }
+ }
++
++/* Projects WITHOUT a separate phone photo (no hero.background.mobile):
++   phones + upright tablets keep the main hero image, cropped to fill the screen,
++   with a full-height shade so the headline stays readable. */
++@media (orientation: portrait) and (max-width: 1100px) {
++  .hero-designed--cover-portrait .hero-designed__bg {
++    display: block;
++    object-position: var(--hero-pos-portrait, 50% 50%) !important;
++  }
++  .hero-designed--cover-portrait .hero-designed__shade {
++    display: block;
++    height: 100%;
++    background-image: linear-gradient(
++      180deg,
++      rgba(3, 22, 52, 0.7) 0%,
++      rgba(3, 22, 52, 0.5) 40%,
++      rgba(3, 22, 52, 0.28) 68%,
++      rgba(3, 22, 52, 0.6) 100%
++    ) !important;
++  }
++  /* No phone photo to make room for: centre the text, leaving space for the CTA at the bottom */
++  .hero-designed--cover-portrait .hero-designed__content {
++    padding-bottom: 130px;
++  }
++}
