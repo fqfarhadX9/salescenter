@@ -142,17 +142,63 @@ const palmJebelAli = {
     map: img('ij20fox'),
     mapAlt: 'Wave Crest beachfront villa on Frond J, Palm Jebel Ali',
     mapFramed: true,
+    // Left-side slideshow (replaces `map` above). One image per villa — the same images
+    // used and labelled for that villa elsewhere on this page. `slide` on an item below
+    // makes that villa name clickable.
+    slides: [
+      {
+        name: 'Bluejay',
+        bedrooms: '6 Bedrooms',
+        architect: 'SAOTA',
+        image: img('f99vq78', 1280),
+        srcSet: [[img('f99vq78', 640), 640], [img('f99vq78', 1280), 1280]],
+        alt: 'Villa Bluejay by SAOTA — beachfront villa on Frond J, Palm Jebel Ali',
+      },
+      {
+        name: 'Ocean Whisper',
+        bedrooms: '6 Bedrooms',
+        architect: 'SAOTA',
+        // No exterior image of Ocean Whisper yet — this is its living room. Swap for an exterior when available.
+        image: img('2cwjecr', 1280),
+        srcSet: [[img('2cwjecr', 640), 640], [img('2cwjecr', 1280), 1280]],
+        alt: 'Villa Ocean Whisper by SAOTA — living room with glass walls to the sea',
+      },
+      {
+        name: 'Cyan Sky',
+        bedrooms: '6 Bedrooms',
+        architect: 'NAGA Architects',
+        image: img('xm0xvu8', 1280),
+        srcSet: [[img('xm0xvu8', 640), 640], [img('xm0xvu8', 1280), 1280]],
+        alt: 'Villa Cyan Sky by NAGA Architects — beachfront villa with its cubic form',
+      },
+      {
+        name: 'Wave Crest',
+        bedrooms: '5 Bedrooms',
+        architect: 'LW Design',
+        image: img('ij20fox', 1280),
+        srcSet: [[img('ij20fox', 640), 640], [img('ij20fox', 1280), 1280]],
+        alt: 'Villa Wave Crest by LW Design — beachfront villa on Frond J, Palm Jebel Ali',
+      },
+      {
+        name: 'Baia Luna',
+        bedrooms: '5 Bedrooms',
+        architect: 'WATG',
+        image: img('6ex5be1', 1280),
+        srcSet: [[img('6ex5be1', 640), 640], [img('6ex5be1', 1280), 1280]],
+        alt: 'Villa Baia Luna by WATG — beachfront villa exterior',
+      },
+    ],
     tint: {
       base: '#12304d',
       multiply: 'rgba(15, 39, 64, 0.62)',
       gradient: 'linear-gradient(180deg, rgba(15,39,64,0) 0%, rgba(15,39,64,0.35) 55%, rgba(12,30,50,0.92) 100%)',
     },
     items: [
-      { name: 'Bluejay', sub: '6 BR · SAOTA', iconName: 'House' },
-      { name: 'Ocean Whisper', sub: '6 BR · SAOTA', iconName: 'Waves' },
-      { name: 'Cyan Sky', sub: '6 BR · NAGA Architects', iconName: 'Building' },
-      { name: 'Wave Crest', sub: '5 BR · LW Design', iconName: 'Palmtree' },
-      { name: 'Baia Luna', sub: '5 BR · WATG', iconName: 'Gem' },
+      { name: 'Bluejay', sub: '6 BR · SAOTA', iconName: 'House', slide: 0 },
+      { name: 'Ocean Whisper', sub: '6 BR · SAOTA', iconName: 'Waves', slide: 1 },
+      { name: 'Cyan Sky', sub: '6 BR · NAGA Architects', iconName: 'Building', slide: 2 },
+      { name: 'Wave Crest', sub: '5 BR · LW Design', iconName: 'Palmtree', slide: 3 },
+      { name: 'Baia Luna', sub: '5 BR · WATG', iconName: 'Gem', slide: 4 },
       { name: '20 Villas', sub: 'Only, on Frond J', iconName: 'Award' },
       { name: 'Private Beach', sub: 'For Every Villa', iconName: 'Sun' },
       { name: 'Lift & Roof Terrace', sub: 'In Every Home', iconName: 'Sparkles' },

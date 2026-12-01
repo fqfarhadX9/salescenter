@@ -1,6 +1,8 @@
+import { useRef, useState } from 'react'
 import assetUrl from '../../utils/assetUrl'
 import Icon from '../ui/Icon'
 import Reveal from '../ui/Reveal'
+import VillaSlideshow from './VillaSlideshow'
 
 /**
  * "Eight destinations" section: beach background with a blue tint, the island
@@ -9,7 +11,22 @@ import Reveal from '../ui/Reveal'
  * Sizes scale with the viewport so the whole section fits one desktop screen.
  */
 export default function Destinations({ data }) {
+  // Optional slideshow in place of the static image (data.slides); items with `slide: n` select it
+  const [activeSlide, setActiveSlide] = useState(0)
+  const slideshowRef = useRef(null)
   if (!data) return null
+  const slides = data.slides?.length ? data.slides : null
+
+  const selectSlide = (n) => {
+    setActiveSlide(n)
+    // Stacked layout (mobile/tablet): bring the image into view if most of it is off-screen
+    const box = slideshowRef.current?.getBoundingClientRect()
+    const visible = box ? Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0) : 0
+    if (box && visible < box.height * 0.6) {
+      const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      slideshowRef.current.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' })
+    }
+  }
   const centered = data.layout === 'centered' // heading centred on top, map + content side by side below
   const tint = data.tint || {} // optional colour overrides (default = blue island tint)
 
@@ -65,8 +82,17 @@ export default function Destinations({ data }) {
             : 'container-site grid items-center gap-10 py-16 sm:py-20 lg:min-h-[min(100svh,860px)] lg:grid-cols-[0.85fr_1.15fr] lg:gap-12 lg:py-[clamp(40px,6vh,80px)]'
         }
       >
+        {/* Villa slideshow (replaces the static image when configured) */}
+        {slides && (
+          <Reveal className="flex justify-center">
+            <div ref={slideshowRef} className="w-full max-w-[720px] lg:max-w-none">
+              <VillaSlideshow slides={slides} active={activeSlide} onSelect={setActiveSlide} framed={data.mapFramed !== false} />
+            </div>
+          </Reveal>
+        )}
+
         {/* Island map */}
-        {data.map && (
+        {!slides && data.map && (
           <Reveal className={centered ? 'flex justify-center' : 'hidden justify-center lg:flex'}>
             <img
               src={assetUrl(data.map)}
@@ -90,15 +116,43 @@ export default function Destinations({ data }) {
                 centered ? '' : 'mt-8 lg:mt-[clamp(20px,3.6vh,44px)]'
               }`}
             >
-              {data.items.map((d, i) => (
+              {data.items.map((d, i) => {
+                const selectable = slides && Number.isInteger(d.slide) && slides[d.slide]
+                const isActive = selectable && d.slide === activeSlide
+                const Inner = selectable ? 'button' : 'div'
+                return (
                 <li
                   key={d.name + (d.sub || '')}
                   className={`flex flex-col items-center px-2 text-center ${centered ? 'justify-start' : 'justify-end'} ${
                     i % 4 !== 0 ? 'sm:border-l sm:border-white/50' : ''
                   } ${i % 2 !== 0 ? 'max-sm:border-l max-sm:border-white/50' : ''}`}
                 >
+                  <Inner
+                    {...(selectable
+                      ? {
+                          type: 'button',
+                          onClick: () => selectSlide(d.slide),
+                          'aria-pressed': isActive,
+                          'aria-label': `Show Villa ${d.name} — ${d.sub}`,
+                        }
+                      : {})}
+                    /* Non-villa items: `contents` keeps the original layout exactly as before */
+                    className={
+                      selectable
+                        ? `group/villa flex w-full cursor-pointer flex-col items-center rounded-md text-center transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300 ${
+                            centered ? 'justify-start' : 'justify-end'
+                          } ${isActive ? 'text-gold-200' : 'hover:text-gold-100'}`
+                        : 'contents'
+                    }
+                  >
                   {d.iconName ? (
-                    <Icon name={d.iconName} strokeWidth={1.3} className="h-11 w-11 text-gold-200 sm:h-12 sm:w-12 lg:h-[clamp(36px,5.2vh,52px)] lg:w-[clamp(36px,5.2vh,52px)]" />
+                    <Icon
+                      name={d.iconName}
+                      strokeWidth={1.3}
+                      className={`h-11 w-11 text-gold-200 transition-transform duration-300 sm:h-12 sm:w-12 lg:h-[clamp(36px,5.2vh,52px)] lg:w-[clamp(36px,5.2vh,52px)] ${
+                        selectable ? (isActive ? 'scale-110' : 'group-hover/villa:scale-105') : ''
+                      }`}
+                    />
                   ) : (
                     <img
                       src={assetUrl(d.icon)}
@@ -116,12 +170,14 @@ export default function Destinations({ data }) {
                     {d.name}
                   </span>
                   {d.sub && (
-                    <span className={`mt-0.5 text-[12px] text-white/75 sm:text-[13px] ${centered ? 'leading-snug [text-wrap:balance] lg:text-[clamp(11.5px,0.8vw,14px)]' : 'lg:text-[clamp(12px,0.85vw,15px)]'}`}>
+                    <span className={`mt-0.5 text-[12px] sm:text-[13px] ${isActive ? 'text-gold-100/90' : 'text-white/75'} ${centered ? 'leading-snug [text-wrap:balance] lg:text-[clamp(11.5px,0.8vw,14px)]' : 'lg:text-[clamp(12px,0.85vw,15px)]'}`}>
                       {d.sub}
                     </span>
                   )}
+                  </Inner>
                 </li>
-              ))}
+                )
+              })}
             </ul>
           </Reveal>
 

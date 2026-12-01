@@ -662,3 +662,15 @@
     left: 50%;
   }
 }
+
+/* Villa slideshow (Destinations section): progress bar on the active dot */
+.villa-progress {
+  width: 0;
+  animation-name: villa-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes villa-progress {
+  from { width: 0; }
+  to { width: 100%; }
+}
