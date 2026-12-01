@@ -679,16 +679,24 @@
    phones + upright tablets get the same look as the other projects — headline on a deep
    sky gradient at the top, the main villa photo filling the lower part and fading into it. */
 @media (orientation: portrait) and (max-width: 1100px) {
+  /* Sky colours sampled from the hero photo, so the top flows into the photo's real dusk sky.
+     Change per project with hero.background.skyTop / skyMid / skyBottom. */
   .hero-designed--cover-portrait {
-    background: linear-gradient(180deg, var(--hero-sky-top, #071a36) 0%, var(--hero-sky-bottom, #1a3a66) 100%);
+    background: linear-gradient(
+      180deg,
+      var(--hero-sky-top, #0a2145) 0%,
+      var(--hero-sky-mid, #1b3a66) 30%,
+      var(--hero-sky-bottom, #4f6b96) 50%,
+      var(--hero-sky-bottom, #4f6b96) 100%
+    );
   }
   .hero-designed--cover-portrait .hero-designed__bg {
     display: block;
     inset: auto 0 0 0;
     height: 54%;
     object-position: var(--hero-pos-portrait, 50% 50%) !important;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.75) 14%, #000 30%);
-    mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.75) 14%, #000 30%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.12) 8%, rgba(0, 0, 0, 0.4) 16%, rgba(0, 0, 0, 0.78) 26%, #000 36%);
+    mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.12) 8%, rgba(0, 0, 0, 0.4) 16%, rgba(0, 0, 0, 0.78) 26%, #000 36%);
   }
   /* Light shade at the bottom only, so the CTA stands out on the photo */
   .hero-designed--cover-portrait .hero-designed__shade {
@@ -705,6 +713,15 @@
 }
 /* Upright tablets: wider screen, so the photo can take a little more height */
 @media (orientation: portrait) and (min-width: 640px) and (max-width: 1100px) {
+  .hero-designed--cover-portrait {
+    background: linear-gradient(
+      180deg,
+      var(--hero-sky-top, #0a2145) 0%,
+      var(--hero-sky-mid, #1b3a66) 26%,
+      var(--hero-sky-bottom, #4f6b96) 46%,
+      var(--hero-sky-bottom, #4f6b96) 100%
+    );
+  }
   .hero-designed--cover-portrait .hero-designed__bg {
     height: 58%;
   }
