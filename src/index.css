@@ -206,6 +206,14 @@
   width: min(clamp(220px, 14vw, 260px), calc(55vh * 9 / 16));
   width: min(clamp(220px, 14vw, 260px), calc(55svh * 9 / 16));
 }
+/* Desktop hero video frame: no dark background or shadow, just a thin white outline.
+   outline (not border) follows the rounded corners without changing the video's size. */
+.hero-designed__aside .property-video {
+  background: transparent;
+  box-shadow: none;
+  outline: 1.5px solid #fff;
+  outline-offset: 0;
+}
 /* "Book with just 10%" button, sitting on the lagoon */
 .hero-designed__book {
   position: absolute;
