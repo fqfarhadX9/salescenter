@@ -103,7 +103,7 @@ const palmJebelAli = {
     src: '/videos/palm-jebel-ali-property-tour.mp4',
     // Thumbnail shown before playback (no video data is downloaded until play is pressed).
     // Swap for a frame from the video, e.g. /videos/palm-jebel-ali-property-tour-poster.jpg
-    poster: img('f99vq78', 1280),
+    poster: '/images/palm-jebel-ali-video-thumbnail.jpeg',
     posterPosition: '50% 50%',
     title: 'Palm Jebel Ali property tour',
     playLabel: 'Watch the Tour',

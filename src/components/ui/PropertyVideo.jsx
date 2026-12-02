@@ -26,12 +26,14 @@ export default function PropertyVideo({ video, className = '' }) {
       <video
         ref={ref}
         src={assetUrl(video.src)}
+        poster={video.poster ? assetUrl(video.poster) : undefined}
         preload="none"
         playsInline
         controls={started && !failed}
         controlsList="nodownload"
         onError={() => setFailed(true)}
-        className="absolute inset-0 h-full w-full object-contain"
+        className="absolute inset-0 h-full w-full object-cover"
+        style={video.posterPosition ? { objectPosition: video.posterPosition } : undefined}
         aria-label={video.title || 'Property video tour'}
       />
 
