@@ -74,7 +74,8 @@ const palmJebelAli = {
     imageAlt: 'Aerial view of Palm Jebel Ali beachfront villas, with the Dubai skyline beyond',
     background: {
       // Original aerial photo (not the UI mock-up). Full-bleed on every screen size.
-      image: '/images/hero/palm-jebel-ali-hero.jpeg',
+      // image: '/images/hero/palm-jebel-ali-hero.jpeg',
+      image: '/images/hero/palm-jebel-ali-hero1.png',
       position: '50% 50%', // desktop / landscape crop focus
       mobilePosition: '50% 55%', // phones / upright tablets crop focus
     },
