@@ -836,7 +836,7 @@
 /* Phones: pill stays on one row like the reference; video ~58% of the screen width */
 @media (max-width: 767px) {
   .hero-designed--video {
-    --hero-reserve: 210px;
+    --hero-reserve: 196px;
     --hero-video-max-vw: 60vw;
   }
   .hero-designed--video .hero-designed__content {
@@ -856,6 +856,15 @@
     left: auto;
     font-size: clamp(15px, 4.6vw, 20px);
     padding: 0.75em 1.7em;
+  }
+  /* Wider video frame on phones: ~88% of the screen width, height fills what's left
+     between the pill and the CTA (no longer locked to 9:16; the video crops to fit) */
+  .hero-designed--video .hero-designed__video {
+    width: min(88vw, 480px);
+  }
+  .hero-designed--video .hero-designed__video .property-video {
+    aspect-ratio: auto;
+    height: clamp(320px, calc(100svh - var(--hero-reserve)), 150vw);
   }
 }
 /* Narrow phones: payment plan and price on two rows (one row would need unreadably small text) */

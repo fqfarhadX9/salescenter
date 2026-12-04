@@ -81,7 +81,7 @@ const palmJebelAli = {
     offer: {
       shine: true,
       highlight: { value: '70/30', text: 'Payment Plan' },
-      price: { prefix: 'Starting from', value: 'AED 26.03M', suffix: '( USD 7.09M )' },
+      // price: { prefix: 'Starting from', value: 'AED 26.03M', suffix: '( USD 7.09M )' }, // removed from the hero pill
     },
     bookCta: { label: 'Register Your EOI', href: '#enquire' },
   },
