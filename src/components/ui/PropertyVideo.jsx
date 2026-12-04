@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Play } from 'lucide-react'
+import { Play, X } from 'lucide-react'
 import assetUrl from '../../utils/assetUrl'
 
 /**
@@ -19,12 +19,23 @@ export default function PropertyVideo({ video, className = '' }) {
     ref.current?.play()?.catch(() => {})
   }
 
+  // Back to the thumbnail (close button is only shown in the wide desktop hero frame)
+  const close = () => {
+    const v = ref.current
+    if (v) {
+      v.pause()
+      v.currentTime = 0
+    }
+    setStarted(false)
+  }
+
   return (
     <div
       className={`property-video relative aspect-[9/16] overflow-hidden rounded-[14px] bg-navy-950 shadow-[0_24px_50px_-18px_rgba(3,18,44,0.65)] ring-1 ring-white/40 ${
         video.posterWide ? 'property-video--has-wide' : ''
       } ${className}`}
       data-started={started ? '' : undefined}
+      style={video.posterWidePosition ? { '--pv-wide-pos': video.posterWidePosition } : undefined}
     >
       <video
         ref={ref}
@@ -85,6 +96,17 @@ export default function PropertyVideo({ video, className = '' }) {
             )}
           </button>
         </>
+      )}
+
+      {started && (
+        <button
+          type="button"
+          onClick={close}
+          className="property-video__close absolute right-2.5 top-2.5 z-10 hidden h-9 w-9 items-center justify-center rounded-full bg-navy-950/70 text-white ring-1 ring-white/40 backdrop-blur-sm transition-colors hover:bg-navy-950/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
+          aria-label="Close video"
+        >
+          <X aria-hidden="true" className="h-4 w-4" />
+        </button>
       )}
 
       {failed && (

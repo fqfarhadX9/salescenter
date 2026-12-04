@@ -933,16 +933,32 @@
   .hero-designed--video .property-video:not(.property-video--has-wide) .property-video__poster {
     object-fit: contain;
   }
-  /* Wide (16:9) desktop thumbnail: frame takes the picture's shape so it shows whole, and the
-     thumbnail's own play button / "Watch the Tour" replace the overlay ones */
-  .hero-designed--video .hero-designed__video .property-video--has-wide:not([data-started]) {
-    width: min(62vw, calc(var(--pv-h) * 16 / 9), 1180px);
+  /* Wide desktop thumbnail fills the whole wide frame (cover); crop focus from posterWidePosition */
+  .hero-designed--video .property-video--has-wide .property-video__poster {
+    object-fit: cover;
+    object-position: var(--pv-wide-pos, 50% 50%) !important;
   }
-  .hero-designed--video .property-video--has-wide .property-video__backdrop,
-  .hero-designed--video .property-video--has-wide .property-video__shade,
-  .hero-designed--video .property-video--has-wide .property-video__play,
-  .hero-designed--video .property-video--has-wide .property-video__label {
+  .hero-designed--video .property-video--has-wide .property-video__backdrop {
     display: none;
+  }
+  .hero-designed--video .property-video--has-wide .property-video__shade {
+    background: radial-gradient(ellipse at center, rgba(3, 18, 44, 0.05) 30%, rgba(3, 18, 44, 0.45) 100%),
+      linear-gradient(to top, rgba(3, 18, 44, 0.55), transparent 35%);
+  }
+  /* Bigger, premium play icon on desktop */
+  .hero-designed--video .property-video__play {
+    width: 84px;
+    height: 84px;
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.18), 0 0 0 1px rgba(201, 169, 97, 0.9) inset,
+      0 18px 40px -10px rgba(0, 0, 0, 0.6);
+  }
+  .hero-designed--video .property-video__play svg {
+    width: 32px;
+    height: 32px;
+  }
+  /* Close button: back to the thumbnail (desktop only) */
+  .hero-designed--video .property-video__close {
+    display: flex;
   }
 }
 @media (prefers-reduced-motion: reduce) {
