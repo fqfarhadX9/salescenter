@@ -933,6 +933,17 @@
   .hero-designed--video .property-video:not(.property-video--has-wide) .property-video__poster {
     object-fit: contain;
   }
+  /* Wide (16:9) desktop thumbnail: frame takes the picture's shape so it shows whole, and the
+     thumbnail's own play button / "Watch the Tour" replace the overlay ones */
+  .hero-designed--video .hero-designed__video .property-video--has-wide:not([data-started]) {
+    width: min(62vw, calc(var(--pv-h) * 16 / 9), 1180px);
+  }
+  .hero-designed--video .property-video--has-wide .property-video__backdrop,
+  .hero-designed--video .property-video--has-wide .property-video__shade,
+  .hero-designed--video .property-video--has-wide .property-video__play,
+  .hero-designed--video .property-video--has-wide .property-video__label {
+    display: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-designed--video .hero-designed__video .property-video {

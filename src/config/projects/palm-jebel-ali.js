@@ -108,7 +108,8 @@ const palmJebelAli = {
     posterPosition: '50% 50%',
     // Optional landscape thumbnail (e.g. 1920x1080) for the wide desktop frame. Without it the
     // portrait thumbnail is shown in full in the middle of the frame over a blurred copy of itself.
-    // posterWide: '/images/palm-jebel-ali-video-thumbnail-wide.jpeg',
+    // The wide thumbnail already has its own play button + "Watch the Tour", so the overlay ones are hidden on desktop.
+    posterWide: '/images/palm-jebel-ali-desktop-video-thumbnail.jpg', // compressed copy of the .png (2.3 MB → smaller, same picture)
     title: 'Palm Jebel Ali property tour',
     playLabel: 'Watch the Tour',
     // Tablet / phone section text

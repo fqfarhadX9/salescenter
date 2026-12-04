@@ -68,18 +68,18 @@ export default function PropertyVideo({ video, className = '' }) {
               </picture>
             </>
           )}
-          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-navy-950/10 to-navy-950/20" />
+          <div aria-hidden="true" className="property-video__shade absolute inset-0 bg-gradient-to-t from-navy-950/75 via-navy-950/10 to-navy-950/20" />
           <button
             type="button"
             onClick={play}
             className="group absolute inset-0 flex flex-col items-center justify-center gap-3 text-white focus-visible:outline-none"
             aria-label={`Play ${video.title || 'property video tour'}`}
           >
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-navy-900 shadow-[0_10px_30px_-8px_rgba(0,0,0,0.55)] ring-4 ring-white/25 transition-transform duration-300 group-hover:scale-110 group-focus-visible:ring-gold-300">
+            <span className="property-video__play flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-navy-900 shadow-[0_10px_30px_-8px_rgba(0,0,0,0.55)] ring-4 ring-white/25 transition-transform duration-300 group-hover:scale-110 group-focus-visible:ring-gold-300">
               <Play aria-hidden="true" className="ml-0.5 h-6 w-6 fill-current" />
             </span>
             {video.playLabel && (
-              <span className="absolute inset-x-3 bottom-4 text-center text-[13px] font-semibold uppercase tracking-[0.16em] [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">
+              <span className="property-video__label absolute inset-x-3 bottom-4 text-center text-[13px] font-semibold uppercase tracking-[0.16em] [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">
                 {video.playLabel}
               </span>
             )}
