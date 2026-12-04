@@ -805,6 +805,10 @@
 .hero-designed--video .hero-designed__video .property-video video {
   object-fit: cover; /* fills the 9:16 frame, so no black bars around the picture */
 }
+/* While playing, always show the whole video at its own proportions (never cropped or stretched) */
+.hero-designed--video .hero-designed__video .property-video[data-started] video {
+  object-fit: contain;
+}
 /* CTA sits in the column under the video instead of floating on the lagoon */
 .hero-designed--video .hero-designed__book {
   position: relative;
@@ -860,11 +864,20 @@
   /* Wider video frame on phones: ~88% of the screen width, height fills what's left
      between the pill and the CTA (no longer locked to 9:16; the video crops to fit) */
   .hero-designed--video .hero-designed__video {
-    width: min(88vw, 480px);
+    width: 100%;
+    display: flex;
+    justify-content: center;
   }
   .hero-designed--video .hero-designed__video .property-video {
+    --pv-h: clamp(320px, calc(100svh - var(--hero-reserve)), 150vw);
     aspect-ratio: auto;
-    height: clamp(320px, calc(100svh - var(--hero-reserve)), 150vw);
+    height: var(--pv-h);
+    width: min(88vw, 480px);
+    transition: width 0.5s cubic-bezier(0.22, 0.8, 0.24, 1);
+  }
+  /* On play: frame narrows to the video's real 9:16 shape, so the whole video shows (no crop, no stretch) */
+  .hero-designed--video .hero-designed__video .property-video[data-started] {
+    width: min(88vw, calc(var(--pv-h) * 9 / 16));
   }
 }
 /* Narrow phones: payment plan and price on two rows (one row would need unreadably small text) */
