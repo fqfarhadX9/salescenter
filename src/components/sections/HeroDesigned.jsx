@@ -82,7 +82,7 @@ export default function HeroDesigned({ hero, aside }) {
         )}
 
         {(offer.highlight || offer.price) && (
-          <div className={`hero-designed__pill ${offer.shine ? 'hero-designed__pill--shine' : ''}`}>
+          <div className={`hero-designed__pill ${offer.shine ? 'hero-designed__pill--shine' : ''} ${hero.hideOfferOnPhones ? 'hero-designed__pill--hide-phone' : ''}`}>
             {offer.highlight && (
               <div className="hero-designed__pill-left">
                 <span className="font-display font-bold">{offer.highlight.value}</span>{' '}

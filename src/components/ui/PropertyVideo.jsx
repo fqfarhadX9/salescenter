@@ -21,7 +21,10 @@ export default function PropertyVideo({ video, className = '' }) {
 
   return (
     <div
-      className={`property-video relative aspect-[9/16] overflow-hidden rounded-[14px] bg-navy-950 shadow-[0_24px_50px_-18px_rgba(3,18,44,0.65)] ring-1 ring-white/40 ${className}`}
+      className={`property-video relative aspect-[9/16] overflow-hidden rounded-[14px] bg-navy-950 shadow-[0_24px_50px_-18px_rgba(3,18,44,0.65)] ring-1 ring-white/40 ${
+        video.posterWide ? 'property-video--has-wide' : ''
+      } ${className}`}
+      data-started={started ? '' : undefined}
     >
       <video
         ref={ref}
@@ -40,14 +43,30 @@ export default function PropertyVideo({ video, className = '' }) {
       {!started && (
         <>
           {video.poster && (
-            <img
-              src={assetUrl(video.poster)}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 h-full w-full object-cover"
-              style={video.posterPosition ? { objectPosition: video.posterPosition } : undefined}
-            />
+            <>
+              {/* Blurred backdrop: only visible when the frame is wider than the portrait thumbnail (wide desktop frame) */}
+              <img
+                src={assetUrl(video.poster)}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className="property-video__backdrop absolute inset-0 hidden h-full w-full scale-110 object-cover blur-2xl"
+              />
+              <picture>
+                {video.posterWide && (
+                  <source media="(min-width: 1024px) and (orientation: landscape)" srcSet={assetUrl(video.posterWide)} />
+                )}
+                <img
+                  src={assetUrl(video.poster)}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="property-video__poster absolute inset-0 h-full w-full object-cover"
+                  style={video.posterPosition ? { objectPosition: video.posterPosition } : undefined}
+                />
+              </picture>
+            </>
           )}
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-navy-950/10 to-navy-950/20" />
           <button

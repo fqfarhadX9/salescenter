@@ -80,9 +80,10 @@ const palmJebelAli = {
     },
     offer: {
       shine: true,
-      // highlight: { value: '70/30', text: 'Payment Plan' }, // hidden from the hero
-      // price: { prefix: 'Starting from', value: 'AED 26.03M', suffix: '( USD 7.09M )' }, // removed from the hero pill
+      highlight: { value: '70/30', text: 'Payment Plan' },
+      price: { prefix: 'Starting from', value: 'AED 26.03M', suffix: '( USD 7.09M )' },
     },
+    hideOfferOnPhones: true, // offer pill shows on tablet/desktop only
     bookCta: { label: 'Register Your EOI', href: '#enquire' },
   },
 
@@ -105,6 +106,9 @@ const palmJebelAli = {
     // Swap for a frame from the video, e.g. /videos/palm-jebel-ali-property-tour-poster.jpg
     poster: '/images/palm-jebel-ali-video-thumbnail.jpeg',
     posterPosition: '50% 50%',
+    // Optional landscape thumbnail (e.g. 1920x1080) for the wide desktop frame. Without it the
+    // portrait thumbnail is shown in full in the middle of the frame over a blurred copy of itself.
+    // posterWide: '/images/palm-jebel-ali-video-thumbnail-wide.jpeg',
     title: 'Palm Jebel Ali property tour',
     playLabel: 'Watch the Tour',
     // Tablet / phone section text

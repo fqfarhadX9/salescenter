@@ -889,6 +889,43 @@
     font-size: clamp(17px, min(2.6vw, 2.5svh), 26px);
   }
 }
+/* Phones: offer pill hidden when hero.hideOfferOnPhones is set (video gets the space) */
+@media (max-width: 767px) {
+  .hero-designed__pill--hide-phone {
+    display: none !important;
+  }
+}
+/* Desktop / landscape tablets: wide (landscape) video frame. On play the frame narrows to the
+   video's real 9:16 shape, so it plays uncropped like on mobile. */
+@media (min-width: 1024px) and (orientation: landscape) {
+  .hero-designed--video .hero-designed__video {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .hero-designed--video .hero-designed__video .property-video {
+    --pv-h: clamp(300px, calc(100svh - var(--hero-reserve)), 720px);
+    aspect-ratio: auto;
+    height: var(--pv-h);
+    width: min(62vw, calc(var(--pv-h) * 2), 1180px);
+    transition: width 0.6s cubic-bezier(0.22, 0.8, 0.24, 1);
+  }
+  .hero-designed--video .hero-designed__video .property-video[data-started] {
+    width: calc(var(--pv-h) * 9 / 16);
+  }
+  /* Portrait thumbnail shown whole in the middle, blurred copy fills the sides */
+  .hero-designed--video .property-video__backdrop {
+    display: block;
+  }
+  .hero-designed--video .property-video:not(.property-video--has-wide) .property-video__poster {
+    object-fit: contain;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-designed--video .hero-designed__video .property-video {
+    transition: none;
+  }
+}
 /* Phones sideways: let the hero grow taller than the screen rather than shrink the video to nothing */
 @media (orientation: landscape) and (max-height: 500px) {
   .hero-designed--video {
