@@ -2,6 +2,7 @@ import { Navigate, useLocation, useParams } from 'react-router-dom'
 import { getProjectByAlias, getProjectBySlug } from '../config/projects'
 import usePageMeta from '../hooks/usePageMeta'
 import LandingPage from './LandingPage'
+import PromoPage from './PromoPage'
 import NotFoundPage from './NotFoundPage'
 
 export default function ProjectPage() {
@@ -19,5 +20,7 @@ export default function ProjectPage() {
 
 function ProjectPageContent({ project }) {
   usePageMeta(project.seo)
+  // layout 'promo' = two-section page (hero + registration form), e.g. /the-arts-district
+  if (project.layout === 'promo') return <PromoPage config={project} />
   return <LandingPage config={project} />
 }

@@ -10,8 +10,9 @@
 import damacIsland from './damac-island.js'
 import palmSprings from './palm-springs.js'
 import palmJebelAli from './palm-jebel-ali.js'
+import theArtsDistrict from './the-arts-district.js'
 
-export const projects = [damacIsland, palmSprings, palmJebelAli]
+export const projects = [damacIsland, palmSprings, palmJebelAli, theArtsDistrict]
 
 export function getProjectBySlug(slug) {
   return projects.find((p) => p.slug === slug)

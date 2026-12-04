@@ -6,16 +6,23 @@ import { submitLead } from '../services/leadService'
 
 const INITIAL = { name: '', phone: '', phoneCountry: 'AE', email: '', purpose: '' }
 
+// The dropdown each form asks for. Existing pages use 'purpose' (default, unchanged);
+// promo pages (e.g. /the-arts-district) use 'unitType', which is sent as its own field.
+const SELECT_MESSAGES = {
+  purpose: 'Please choose your purpose.',
+  unitType: 'Please select a unit type.',
+}
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
-export function validateLead(values) {
+export function validateLead(values, selectField = 'purpose') {
   const errors = {}
   if (!values.name.trim() || values.name.trim().length < 2) errors.name = 'Please enter your full name.'
   const phoneError = validatePhone(values.phone, values.phoneCountry)
   if (phoneError) errors.phone = phoneError
   if (!values.email.trim()) errors.email = 'Please enter your email address.'
   else if (!EMAIL_RE.test(values.email.trim())) errors.email = 'Please enter a valid email address.'
-  if (!values.purpose) errors.purpose = 'Please choose your purpose.'
+  if (!values[selectField]) errors[selectField] = SELECT_MESSAGES[selectField] || 'Please choose an option.'
   return errors
 }
 
@@ -32,8 +39,9 @@ function validatePhone(phone, country) {
 }
 
 /** Form state, validation and submit lifecycle: idle → submitting → success | error. */
-export default function useLeadForm({ source, project }) {
-  const [values, setValues] = useState(INITIAL)
+export default function useLeadForm({ source, project, selectField = 'purpose' }) {
+  const initial = selectField === 'purpose' ? INITIAL : { ...INITIAL, purpose: undefined, [selectField]: '' }
+  const [values, setValues] = useState(initial)
   const [errors, setErrors] = useState({})
   const [touched, setTouched] = useState({})
   const [status, setStatus] = useState('idle')
@@ -45,20 +53,21 @@ export default function useLeadForm({ source, project }) {
   }
 
   useEffect(() => {
-    if (Object.keys(touched).length) setErrors(validateLead(values))
-  }, [values, touched])
+    if (Object.keys(touched).length) setErrors(validateLead(values, selectField))
+  }, [values, touched, selectField])
 
   const onBlur = (e) => {
     const { name } = e.target
     setTouched((t) => ({ ...t, [name]: true }))
-    setErrors(validateLead(values))
+    setErrors(validateLead(values, selectField))
   }
 
   const onSubmit = async (e) => {
     e.preventDefault()
-    const found = validateLead(values)
+    if (status === 'submitting') return // no duplicate submissions
+    const found = validateLead(values, selectField)
     setErrors(found)
-    setTouched({ name: true, phone: true, email: true, purpose: true })
+    setTouched({ name: true, phone: true, email: true, [selectField]: true })
     if (Object.keys(found).length) {
       const first = e.currentTarget.querySelector(`[name="${Object.keys(found)[0]}"]`)
       first?.focus()
@@ -73,7 +82,7 @@ export default function useLeadForm({ source, project }) {
           phone: values.phone,
           phoneCountry: values.phoneCountry,
           email: values.email.trim(),
-          purpose: values.purpose,
+          [selectField]: values[selectField],
         },
         { source, project },
       )
@@ -86,7 +95,7 @@ export default function useLeadForm({ source, project }) {
   }
 
   const reset = () => {
-    setValues(INITIAL)
+    setValues(initial)
     setErrors({})
     setTouched({})
     setStatus('idle')

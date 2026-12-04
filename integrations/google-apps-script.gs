@@ -4,7 +4,9 @@
  * Setup:
  * 1. Create a Google Sheet. Row 1 headers:
  *    submittedAt | project | name | phone | email | purpose | source | utm_source | utm_campaign | page
- *    Optional extra columns: phoneCountry (e.g. AE, IN, GB) | phoneValid (yes / CHECK)
+ *    Optional extra columns: phoneCountry (e.g. AE, IN, GB) | phoneValid (yes / CHECK) | unitType
+ *    unitType comes from promo pages such as /the-arts-district (Studio / 1 Bedroom / 2 Bedroom).
+ *    Pages that send Purpose leave unitType empty, and vice versa — older rows are unaffected.
  *    Phone numbers arrive in E.164 format (e.g. +971501234567) and are saved as text so the "+" is kept.
  * 2. Extensions → Apps Script → paste this file → Save.
  * 3. Deploy → New deployment → Web app. Execute as: Me, Who has access: Anyone.
@@ -66,10 +68,11 @@ function doPost(e) {
     ['Country', data.phoneCountry],
     ['Email', data.email],
     ['Purpose', data.purpose],
+    ['Unit Type', data.unitType],
     ['Form', data.source],
     ['Campaign', [data.utm_source, data.utm_campaign].filter(Boolean).join(' / ')],
     ['Submitted', new Date(data.submittedAt).toLocaleString('en-GB', { timeZone: 'Asia/Dubai' })],
-  ];
+  ].filter(([k, v]) => !((k === 'Purpose' || k === 'Unit Type') && !v)); // show whichever of the two the form sent
   const phoneDigits = String(data.phone || '').replace(/\D/g, '');
   const html = `
     <div style="font-family:Arial,sans-serif;max-width:520px">
@@ -97,7 +100,7 @@ function doPost(e) {
   try {
     MailApp.sendEmail({
       to: NOTIFY_EMAIL,
-      subject: `${checked.valid ? '' : '[Check phone] '}New Lead [${data.project || 'website'}]: ${data.name} – ${data.purpose}`,
+      subject: `${checked.valid ? '' : '[Check phone] '}New Lead [${data.project || 'website'}]: ${data.name} – ${data.purpose || data.unitType || ''}`,
       htmlBody: html,
       replyTo: data.email,
     });
