@@ -836,7 +836,7 @@
 /* Phones: pill stays on one row like the reference; video ~58% of the screen width */
 @media (max-width: 767px) {
   .hero-designed--video {
-    --hero-reserve: 196px;
+    --hero-reserve: 134px; /* no offer pill on Palm Jebel Ali: padding + gap + button only */
     --hero-video-max-vw: 60vw;
   }
   .hero-designed--video .hero-designed__content {
