@@ -43,6 +43,14 @@ const theArtsDistrict = {
     mobileImage: '', // optional portrait banner for phones, e.g. '/images/hero/the-arts-district-hero-mobile.jpg'
     imageAlt: 'The Arts District by Binghatti – Coming Soon. Starting from AED 525,000',
     showText: true, // set false if the banner image already shows the title and price
+    // Background slideshow (crossfade). desktop = wide image, mobile = portrait image for phones (≤767px).
+    // Add/remove/reorder entries freely; it loops back to the first after the last.
+    slides: [1, 2, 3, 4, 5].map((n) => ({
+      desktop: `/images/hero/the-arts-district-desktop-bg-${n}.webp`,
+      mobile: `/images/hero/the-arts-district-mobile-bg-${n}.webp`,
+    })),
+    slideHoldMs: 5000, // time each image stays fully visible
+    slideFadeMs: 2200, // crossfade length
     eyebrow: 'Binghatti',
     title: 'The Arts District',
     status: 'Coming Soon',

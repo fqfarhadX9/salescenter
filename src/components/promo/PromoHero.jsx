@@ -1,15 +1,18 @@
 import { ChevronDown } from 'lucide-react'
 import assetUrl from '../../utils/assetUrl'
 import BrushStroke from './BrushStroke'
+import HeroSlideshow from './HeroSlideshow'
 
 /**
  * Promo hero (Binghatti "coming soon" style).
  * - hero.image set: full-width banner shown whole (never cropped), optional portrait hero.mobileImage for phones.
  * - no image yet: a designed black hero with brush-stroke accents.
  * hero.showText adds the title / price / CTA on top of (or below) the banner.
+ * - hero.slides set: same designed hero, with a crossfading photo slideshow as its background.
  */
 export default function PromoHero({ hero, brand }) {
-  const hasImage = !!hero.image
+  const slides = hero.slides?.length ? hero.slides : null
+  const hasImage = !!hero.image && !slides
   const text = hero.showText !== false || !hasImage
 
   return (
@@ -54,10 +57,21 @@ export default function PromoHero({ hero, brand }) {
         <div className="relative flex min-h-[640px] items-center justify-center px-5 pb-20 pt-28 sm:min-h-[92svh] sm:px-8">
           {/* Atmosphere: warm glows + brush strokes + fine grain */}
           <div aria-hidden="true" className="absolute inset-0 -z-10">
+            {slides ? (
+              <>
+                <HeroSlideshow slides={slides} holdMs={hero.slideHoldMs} fadeMs={hero.slideFadeMs} />
+                {/* Darkening so the white text stays readable on every photo */}
+                <div className="absolute inset-0 bg-black/45" />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/60" />
+              </>
+            ) : (
+              <>
             <div className="absolute -left-[15%] top-[10%] h-[60vmax] w-[60vmax] rounded-full bg-[#F26A21]/20 blur-[120px]" />
             <div className="absolute -right-[20%] bottom-[-10%] h-[55vmax] w-[55vmax] rounded-full bg-[#D62828]/20 blur-[130px]" />
             <BrushStroke color="#F26A21" seed={4} className="absolute left-[-8%] top-[9%] sm:top-[16%] h-[110px] w-[70%] -rotate-[8deg] opacity-80 sm:h-[160px] sm:w-[55%]" />
             <BrushStroke color="#D62828" seed={9} className="absolute bottom-[14%] right-[-10%] h-[90px] w-[65%] rotate-[6deg] opacity-75 sm:h-[140px] sm:w-[48%]" />
+              </>
+            )}
             <div className="promo-grain absolute inset-0 opacity-[0.18] mix-blend-overlay" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(0,0,0,0.75)_100%)]" />
           </div>
