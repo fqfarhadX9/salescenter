@@ -15,19 +15,34 @@ export default function PromoPage({ config }) {
       <main id="main">
         <PromoHero hero={hero} brand={footer.brand || 'Offplan Sale'} />
 
-        <section id="register" className="scroll-mt-4 bg-white px-5 py-16 sm:px-8 sm:py-24" aria-labelledby="register-title">
-          <div className="mx-auto max-w-[760px] text-center">
-            <h2 id="register-title" className="font-display text-[30px] font-semibold leading-tight tracking-[-0.01em] sm:text-[44px]">
+        <section
+          id="register"
+          className="promo-register relative isolate scroll-mt-4 overflow-hidden bg-[#0a0a0a] px-8 py-14 text-white sm:px-8 sm:py-24"
+          aria-labelledby="register-title"
+        >
+          {/* Decoration (desktop/tablet): dark angled panels + painted strokes in the bottom corners */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 hidden xl:block">
+            <span className="promo-register__panel left-0 top-0 h-[42%] w-[23%] [clip-path:polygon(0_45%,100%_0,100%_100%,0_100%)]" />
+            <span className="promo-register__panel left-[4.6%] top-[40%] h-[23%] w-[18.5%] [clip-path:polygon(0_0,100%_0,100%_100%,25%_100%)]" />
+            <span className="promo-register__panel bottom-0 left-[4%] h-[24%] w-[11%] [clip-path:polygon(0_45%,50%_0,100%_100%,0_100%)]" />
+            <span className="promo-register__panel right-0 top-0 h-[37%] w-[18%] [clip-path:polygon(0_0,60%_0,100%_70%,40%_100%)]" />
+            <span className="promo-register__panel right-[5.6%] top-[46%] h-[23%] w-[18.5%] [clip-path:polygon(0_0,75%_0,100%_100%,0_100%)]" />
+            <span className="promo-register__panel bottom-0 right-[2%] h-[26%] w-[24%] [clip-path:polygon(0_40%,90%_0,100%_100%,0_100%)]" />
+            <BrushStroke color="#F26A21" seed={6} className="absolute -bottom-[3%] -left-[4%] h-[150px] w-[320px] -rotate-[64deg] opacity-95" />
+            <BrushStroke color="#C61F1F" seed={12} className="absolute -bottom-[2%] -right-[5%] h-[130px] w-[300px] -rotate-[50deg] opacity-95" />
+          </div>
+
+          <div className="mx-auto max-w-[875px] md:text-center">
+            <h2 id="register-title" className="font-display text-[23px] font-normal uppercase leading-[1.25] tracking-[0.07em] sm:tracking-[0.08em] sm:text-[clamp(30px,2.15vw,42px)] md:-mx-[20%] md:whitespace-nowrap">
               {register.title}
             </h2>
-            {/* Painted accent under the heading */}
-            <div aria-hidden="true" className="relative mx-auto mt-3 h-5 w-[220px] sm:h-6 sm:w-[300px]">
-              <BrushStroke color="#F26A21" seed={5} className="absolute left-0 top-0 h-full w-[72%] -rotate-[1.5deg]" />
-              <BrushStroke color="#D62828" seed={11} className="absolute right-0 top-[38%] h-[70%] w-[46%] rotate-[1deg] opacity-90" />
-            </div>
-            {register.subtitle && <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-[#111]/65 sm:text-base">{register.subtitle}</p>}
+            {register.subtitle && (
+              <p className="mt-4 text-[17px] font-medium leading-[1.55] text-white sm:mx-auto sm:mt-6 sm:max-w-[720px] sm:text-[clamp(18px,1.3vw,24px)]">
+                {register.subtitle}
+              </p>
+            )}
           </div>
-          <div className="mt-10 sm:mt-12">
+          <div className="mt-9 sm:mt-14">
             <PromoRegisterForm config={register} project={config.slug} />
           </div>
         </section>

@@ -1112,3 +1112,53 @@
   font-weight: 400;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
 }
+
+/* Promo registration section (dark, copper button) */
+.promo-register__panel {
+  position: absolute;
+  background: #181818;
+}
+.promo-copper-btn {
+  background: linear-gradient(100deg, #a4400c 0%, #b9601a 30%, #cf8a2c 62%, #f0954f 86%, #b65a1f 100%);
+  background-size: 140% 100%;
+  background-position: 0% 50%;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 14px 30px -14px rgba(240, 149, 79, 0.55);
+  transition: background-position 0.6s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.promo-copper-btn:hover,
+.promo-copper-btn:focus-visible {
+  background-position: 100% 50%;
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 18px 36px -14px rgba(240, 149, 79, 0.75);
+}
+.promo-copper-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+/* Plain "+971 ⌄" country button like the mockup (no flag) */
+.promo-register .promo-phone button > span:first-child[aria-hidden] {
+  display: none;
+}
+.promo-register .promo-phone button {
+  border-right: 0;
+  padding-left: 1.4rem;
+  font-size: 18px;
+  color: #111;
+}
+.promo-register .promo-phone input {
+  font-size: 18px;
+  padding-left: 0.9rem;
+}
+@media (max-width: 639px) {
+  .promo-register .promo-phone button,
+  .promo-register .promo-phone input {
+    font-size: 16px;
+  }
+}
+/* Fields draw their own focus glow here; drop the site-wide gold ring + white offset */
+.promo-register :is(input, select, .promo-phone button):focus-visible {
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+}
