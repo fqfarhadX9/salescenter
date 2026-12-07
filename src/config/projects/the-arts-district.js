@@ -28,20 +28,20 @@ const theArtsDistrict = {
     facts: [
       { label: 'Type', value: 'Apartments' },
       { label: 'Units', value: 'Studio – 2 BR' },
-      { label: 'From', value: 'AED 525K' },
+      { label: 'From', value: 'AED 485K' },
     ],
   },
 
   seo: {
-    title: 'The Arts District by Binghatti | Coming Soon – From AED 525,000',
+    title: 'The Arts District by Binghatti | Coming Soon – From AED 485,000',
     description:
-      'The Arts District by Binghatti is coming soon. Studio, 1 and 2-bedroom residences from AED 525,000. Register your interest for priority access.',
+      'The Arts District by Binghatti is coming soon. Studio, 1 and 2-bedroom residences from AED 485,000. Register your interest for priority access.',
   },
 
   hero: {
     image: '', // e.g. '/images/hero/the-arts-district-hero.jpg' (wide banner, ~1920x900)
     mobileImage: '', // optional portrait banner for phones, e.g. '/images/hero/the-arts-district-hero-mobile.jpg'
-    imageAlt: 'The Arts District by Binghatti – Coming Soon. Starting from AED 525,000',
+    imageAlt: 'The Arts District by Binghatti – Coming Soon. Starting from AED 485,000',
     showText: true, // set false if the banner image already shows the title and price
     // Background slideshow (crossfade). desktop = wide image, mobile = portrait image for phones (≤767px).
     // Add/remove/reorder entries freely; it loops back to the first after the last.
@@ -51,12 +51,26 @@ const theArtsDistrict = {
     })),
     slideHoldMs: 5000, // time each image stays fully visible
     slideFadeMs: 2200, // crossfade length
-    eyebrow: 'Binghatti',
-    title: 'The Arts District',
-    status: 'Coming Soon',
-    priceLabel: 'Starting from',
-    price: 'AED 525,000',
-    ctaLabel: 'Register your interest',
+    title: 'The Arts District by Binghatti',
+
+    // Hero design: wordmark + tagline + script "Coming Soon" + pre-launch price row
+    variant: 'wordmark',
+    hideTopBar: true, // no Offplan Sale bar / Register button over the hero
+    wordmark: {
+      pre: 'THE',
+      line1: 'arts',
+      line2: 'district',
+      by: 'BY BINGHATTI',
+      logoSrc: '', // optional: the official logo as a transparent PNG/SVG replaces the text wordmark
+      markSrc: '', // optional: small white logo mark shown under the tagline on phones
+    },
+    tagline: 'A District Designed | by Inspiration', // "|" = line break on phones
+    script: 'Coming Soon',
+    prices: [
+      { unit: 'Studio', label: 'Pre-Launch Price', amount: '485,000', note: 'Exclusive Full Cash Offer' },
+      { unit: '1 Bedroom', label: 'Pre-Launch Price', amount: '790,000', note: 'Exclusive Full Cash Offer' },
+      { unit: '2 Bedroom', label: 'Pre-Launch Price', amount: '1,250,000', note: 'Exclusive Full Cash Offer' },
+    ],
   },
 
   register: {

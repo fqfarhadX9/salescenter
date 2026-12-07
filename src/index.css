@@ -1097,3 +1097,18 @@
     transform: scale(var(--zoom-to)) !important;
   }
 }
+
+/* The Arts District hero (PromoHeroWordmark) */
+.arts-hero {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+.arts-hero__price {
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.75), 0 0 26px rgba(255, 255, 255, 0.35), 0 2px 14px rgba(0, 0, 0, 0.3);
+}
+.arts-hero__price svg {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7));
+}
+.arts-hero__script {
+  font-weight: 400;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
+}
