@@ -6,19 +6,19 @@ const PhoneNumberInput = lazy(() => import('../forms/PhoneNumberInput'))
 
 // White fields on the black section, square-ish corners (matches the supplied mockup)
 const fieldClass = (error) =>
-  `h-[52px] w-full rounded-[4px] border bg-white px-4 text-[16px] text-[#111] placeholder:text-[#6b7280] transition-[border-color,box-shadow] duration-200 focus:outline-none sm:h-[60px] sm:px-5 sm:text-[18px] ${
+  `h-[48px] w-full rounded-[4px] border bg-white px-4 text-[15px] leading-none text-[#111] placeholder:text-[#6b7280] transition-[border-color,box-shadow] duration-200 focus:outline-none sm:text-[16px] ${
     error ? 'border-[#FF4D1A] shadow-[0_0_0_1px_#FF4D1A]' : 'border-transparent focus:shadow-[0_0_0_3px_rgba(242,106,33,0.55)]'
   }`
 
 function Field({ id, label, error, children }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-2.5 block text-[14px] font-bold text-white sm:mb-3 sm:text-[17px]">
+      <label htmlFor={id} className="mb-2 block text-[14px] font-bold leading-tight text-white">
         {label}
       </label>
       <div className="relative">{children}</div>
       {error && (
-        <p id={`${id}-error`} className="mt-2 text-[12px] text-[#FF4D1A] sm:text-[14px]">
+        <p id={`${id}-error`} className="mt-1.5 text-[12px] leading-snug text-[#FF4D1A]">
           {error}
         </p>
       )}
@@ -62,8 +62,8 @@ export default function PromoRegisterForm({ config, project }) {
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} aria-label="Register your interest" aria-busy={submitting} className="mx-auto max-w-[875px]">
-      <fieldset disabled={submitting} className="grid gap-y-5 sm:gap-y-7">
+    <form noValidate onSubmit={onSubmit} aria-label="Register your interest" aria-busy={submitting} className="mx-auto w-full max-w-[700px]">
+      <fieldset disabled={submitting} className="grid gap-y-5 sm:gap-y-6">
         <Field id={ids.name} label="Name" error={errors.name}>
           <input type="text" autoComplete="name" placeholder="Name" value={values.name} className={fieldClass(errors.name)} {...a11y('name')} />
         </Field>
@@ -91,7 +91,7 @@ export default function PromoRegisterForm({ config, project }) {
               aria-invalid={errors.phone ? 'true' : 'false'}
               aria-describedby={errors.phone ? `${ids.phone}-error` : undefined}
               placeholder="Mobile"
-              className={`promo-phone flex h-[52px] w-full items-stretch rounded-[4px] border bg-white transition-[border-color,box-shadow] duration-200 sm:h-[60px] ${
+              className={`promo-phone flex h-[48px] w-full items-stretch rounded-[4px] border bg-white transition-[border-color,box-shadow] duration-200 ${
                 errors.phone ? 'border-[#FF4D1A] shadow-[0_0_0_1px_#FF4D1A]' : 'border-transparent focus-within:shadow-[0_0_0_3px_rgba(242,106,33,0.55)]'
               }`}
             />
@@ -116,7 +116,7 @@ export default function PromoRegisterForm({ config, project }) {
         </Field>
       </fieldset>
 
-      {config.consentText && <p className="mt-7 text-[12px] text-white sm:mt-10 sm:text-[17px]">{config.consentText}</p>}
+      {config.consentText && <p className="mt-6 text-[13px] text-white sm:mt-7 sm:text-[15px]">{config.consentText}</p>}
 
       {status === 'error' && submitError && (
         <p role="alert" className="mt-5 rounded-[4px] border border-[#FF4D1A]/60 bg-[#FF4D1A]/10 px-4 py-3 text-sm text-[#FFB39B]">
@@ -127,7 +127,7 @@ export default function PromoRegisterForm({ config, project }) {
       <button
         type="submit"
         disabled={submitting}
-        className="promo-copper-btn mt-7 inline-flex h-[52px] w-full items-center justify-center gap-3 rounded-[4px] font-display text-[16px] font-semibold uppercase tracking-[0.12em] text-white disabled:cursor-wait disabled:opacity-85 sm:mt-10 sm:h-[60px] sm:text-[22px] sm:tracking-[0.14em]"
+        className="promo-copper-btn mt-6 inline-flex h-[48px] w-full items-center justify-center gap-3 rounded-[4px] font-display text-[16px] font-semibold uppercase tracking-[0.12em] text-white disabled:cursor-wait disabled:opacity-85 sm:mt-7 sm:text-[18px] sm:tracking-[0.14em]"
       >
         {submitting ? (
           <>

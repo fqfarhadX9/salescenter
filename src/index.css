@@ -1142,18 +1142,18 @@
 }
 .promo-register .promo-phone button {
   border-right: 0;
-  padding-left: 1.4rem;
-  font-size: 18px;
+  padding-left: 1rem;
+  font-size: 16px;
   color: #111;
 }
 .promo-register .promo-phone input {
-  font-size: 18px;
-  padding-left: 0.9rem;
+  font-size: 16px;
+  padding-left: 0.75rem;
 }
 @media (max-width: 639px) {
   .promo-register .promo-phone button,
   .promo-register .promo-phone input {
-    font-size: 16px;
+    font-size: 15px;
   }
 }
 /* Fields draw their own focus glow here; drop the site-wide gold ring + white offset */

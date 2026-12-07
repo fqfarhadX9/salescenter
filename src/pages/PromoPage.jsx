@@ -17,7 +17,7 @@ export default function PromoPage({ config }) {
 
         <section
           id="register"
-          className="promo-register relative isolate scroll-mt-4 overflow-hidden bg-[#0a0a0a] px-8 py-14 text-white sm:px-8 sm:py-24"
+          className="promo-register relative isolate scroll-mt-4 overflow-hidden bg-[#0a0a0a] px-5 py-14 text-white sm:px-8 sm:py-24"
           aria-labelledby="register-title"
         >
           {/* Decoration (desktop/tablet): dark angled panels + painted strokes in the bottom corners */}
