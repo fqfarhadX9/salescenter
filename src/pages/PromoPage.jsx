@@ -1,6 +1,7 @@
 import PromoHero from '../components/promo/PromoHero'
 import PromoRegisterForm from '../components/promo/PromoRegisterForm'
 import BrushStroke from '../components/promo/BrushStroke'
+import assetUrl from '../utils/assetUrl'
 
 const YEAR = new Date().getFullYear()
 
@@ -48,10 +49,37 @@ export default function PromoPage({ config }) {
         </section>
       </main>
 
-      <footer className="bg-[#0b0b0c] px-5 py-8 text-center text-white/55 sm:px-8">
-        <p className="font-display text-sm font-semibold tracking-[0.04em] text-white">{footer.brand || 'Offplan Sale'}</p>
-        {footer.disclaimer && <p className="mx-auto mt-3 max-w-3xl text-[11px] leading-relaxed">{footer.disclaimer}</p>}
-        <p className="mt-3 text-[11px]">© {YEAR} {footer.brand || 'Offplan Sale'}. All rights reserved.</p>
+      <footer className="bg-black px-5 pb-10 pt-10 text-center text-white sm:px-8 sm:pb-11 sm:pt-11">
+        {footer.logoSrc ? (
+          <img
+            src={assetUrl(footer.logoSrc)}
+            alt={footer.logoAlt || ''}
+            width="160"
+            height="30"
+            loading="lazy"
+            className="mx-auto h-auto w-[150px] sm:w-[160px] [filter:brightness(0)_invert(1)]"
+          />
+        ) : (
+          <p className="font-display text-sm font-semibold tracking-[0.04em]">{footer.brand || 'Offplan Sale'}</p>
+        )}
+        {footer.links?.some((l) => l.href) && (
+          <nav aria-label="Legal" className="mt-8 text-[17px] sm:mt-9 sm:text-[20px]">
+            {footer.links
+              .filter((l) => l.href)
+              .map((l, i) => (
+                <span key={l.label}>
+                  {i > 0 && <span className="mx-2.5" aria-hidden="true">|</span>}
+                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-[#F0954F]">
+                    {l.label}
+                  </a>
+                </span>
+              ))}
+          </nav>
+        )}
+        <p className={`${footer.links?.some((l) => l.href) ? 'mt-1.5' : 'mt-8 sm:mt-9'} text-[15px] sm:text-[16px]`}>
+          Copyright © {YEAR} {footer.copyrightName || footer.brand || 'Offplan Sale'}
+        </p>
+        {footer.disclaimer && <p className="mx-auto mt-5 max-w-3xl text-[11px] leading-relaxed text-white/45">{footer.disclaimer}</p>}
       </footer>
     </div>
   )

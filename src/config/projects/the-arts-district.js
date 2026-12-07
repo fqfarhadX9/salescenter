@@ -87,6 +87,14 @@ const theArtsDistrict = {
 
   footer: {
     brand: 'Offplan Sale',
+    logoSrc: '/images/the-arts-district-footer-logo.png', // shown white on the black footer
+    logoAlt: 'Binghatti',
+    // Links show once a URL is filled in (pages/PDFs about how Offplan Sale handles enquiries)
+    links: [
+      { label: 'Privacy Notice', href: '' },
+      { label: 'Terms of Use', href: '' },
+    ],
+    copyrightName: 'Offplan Sale', // whoever runs this page and receives the leads
     disclaimer:
       'Offplan Sale is an independent real estate broker. Images are for illustrative purposes only. Prices, specifications and availability are subject to change without notice.',
   },
